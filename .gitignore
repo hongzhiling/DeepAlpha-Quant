@@ -1,0 +1,84 @@
+# Dependencies
+venv/
+.env
+.env.local
+.env.*.local
+*.pyc
+__pycache__/
+.pytest_cache/
+.idea/
+.vscode/
+*.egg-info/
+.pip/
+.pipenv/
+
+# Data and logs
+data/
+logs/
+*.log
+*.log.zip
+
+# Sensitive files
+license.key
+*.key
+*.pem
+*.crt
+secrets/
+*.secret
+
+# Documentation
+*.docx
+*.pdf
+
+# DolphinDB server files
+dolphindb*
+*.cfg
+*.dos
+8849_*.log
+
+# Milvus data
+data/milvus/
+
+# Docker
+docker-compose.override.yml
+daemon.json
+
+# Model checkpoints
+models/weights/
+*.pth
+*.pt
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+debug.log
+
+# Build artifacts
+build/
+dist/
+*.so
+*.dll
+*.exe
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# Script outputs
+output/
+results/
+
+# CI/CD
+.github/workflows/*.log
+
+# Streamlit
+.streamlit/
+
+# Ray
+ray_results/

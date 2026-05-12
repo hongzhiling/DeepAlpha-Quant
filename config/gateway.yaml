@@ -1,0 +1,36 @@
+# ==========================================
+# 交易网关配置文件
+# ==========================================
+
+# 网关类型: qmt | hundsun | sim (模拟)
+type: "qmt"
+
+# QMT 网关配置
+qmt:
+  api_url: "tcp://127.0.0.1:10001"
+  account_id: "YOUR_ACCOUNT_ID"
+  timeout: 30
+  auto_reconnect: true
+  reconnect_interval: 5
+
+# 恒生 UFT 网关配置 (预留)
+hundsun:
+  api_url: "tcp://127.0.0.1:8080"
+  account_id: "YOUR_ACCOUNT_ID"
+  timeout: 10
+
+# 模拟网关配置
+sim:
+  initial_cash: 1000000
+  enable_slippage: true
+  slippage_rate: 0.0002
+
+# 连接池配置
+pool:
+  max_connections: 10
+  connection_timeout: 5
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/gateway.log"

@@ -1,0 +1,75 @@
+
+services:
+  # 1. 核心数据库
+  dolphindb:
+    image: dolphindb/dolphindb:v2.00.18
+    container_name: deepalpha_ddb
+    ports: ["8848:8848", "8849:8849"]
+    volumes: ["./data/dolphindb:/dolphindb/data"]
+    # 使用默认入口点和命令
+    restart: always
+
+  #图数据库  
+  neo4j:
+    image: neo4j:5.12.0
+    container_name: deepalpha_neo4j
+    ports: ["7474:7474", "7687:7687"]
+    environment: ["NEO4J_AUTH=neo4j/deepalpha_secret"]
+    volumes: ["./data/neo4j:/data"]
+    restart: always
+
+  # 2. 消息与缓存
+  redis:
+    image: redis:7.2
+    container_name: deepalpha_redis
+    ports: ["6379:6379"]
+    restart: always
+
+  # 3. 实验追踪
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.10.0
+    container_name: deepalpha_mlflow
+    ports: ["5000:5000"]
+    command: mlflow server --host 0.0.0.0
+    volumes: ["./logs/mlruns:/mlflow"]
+
+  # 4. 向量数据库
+  milvus:
+    image: milvusdb/milvus:v2.3.4
+    container_name: deepalpha_milvus
+    ports: ["19530:19530", "9091:9091"]
+    volumes: ["./data/milvus:/var/lib/milvus"]
+    command: ["milvus", "run", "standalone"]
+    restart: always
+
+  # 5. 可视化面板 (可选，如果想容器化运行)
+  dashboard:
+    build: .
+    container_name: deepalpha_dashboard
+    command: streamlit run src/dashboard/app.py
+    volumes: [".:/app"]
+    ports: ["8501:8501"]
+    depends_on: [dolphindb, redis, milvus]
+  
+
+# # 2. DeepAlpha-Quant 核心计算容器
+#   deepalpha:
+#     build: .
+#     container_name: deepalpha_engine
+#     depends_on:
+#       - dolphindb
+#     ports:
+#       - "8501:8501" # 暴露监控大屏端口
+#     volumes:
+#       - ./logs:/app/logs        # 持久化日志和 Checkpoint
+#       - ./data:/app/data        # 持久化数据和死信队列 DLQ
+#       - ./models:/app/models    # 挂载 AI 模型权重
+#     environment:
+#       - TUSHARE_TOKEN=${TUSHARE_TOKEN:-""} # 从宿主机注入 Token
+#       - DEEPALPHA_MODE=PAPER
+#     restart: unless-stopped
+#     # 覆盖默认启动命令，让容器作为后台调度器运行，并暴露 Dashboard
+#     command: >
+#       bash -c "python manage.py scheduler &
+#                streamlit run src/dashboard/app.py --server.port=8501 --server.address=0.0.0.0"
+
