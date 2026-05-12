@@ -26,6 +26,10 @@ license.key
 secrets/
 *.secret
 
+# License management (code protection)
+src/utils/license_manager.py
+tools/generate_license.py
+
 # Documentation
 *.docx
 *.pdf
