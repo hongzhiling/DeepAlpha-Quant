@@ -1,0 +1,745 @@
+2026/05/12-23:19:27.489460 36 RocksDB version: 6.29.5
+2026/05/12-23:19:27.490359 36 Git sha 0
+2026/05/12-23:19:27.490361 36 Compile date 2024-01-01 23:59:07
+2026/05/12-23:19:27.490362 36 DB SUMMARY
+2026/05/12-23:19:27.490363 36 DB Session ID:  WK3KMHBEQLXFYU1N06SP
+2026/05/12-23:19:27.739859 36 CURRENT file:  CURRENT
+2026/05/12-23:19:27.739866 36 IDENTITY file:  IDENTITY
+2026/05/12-23:19:27.741165 36 MANIFEST file:  MANIFEST-001545 size: 153 Bytes
+2026/05/12-23:19:27.741174 36 SST files in /var/lib/milvus/rdb_data dir, Total Num: 0, files: 
+2026/05/12-23:19:27.741195 36 Write Ahead Log file in /var/lib/milvus/rdb_data: 000311.log size: 0 ; 000316.log size: 0 ; 000321.log size: 0 ; 000326.log size: 0 ; 000331.log size: 0 ; 000336.log size: 0 ; 000341.log size: 0 ; 000346.log size: 0 ; 000351.log size: 0 ; 000356.log size: 0 ; 000361.log size: 0 ; 000366.log size: 0 ; 000371.log size: 0 ; 000376.log size: 0 ; 000381.log size: 0 ; 000386.log size: 0 ; 000391.log size: 0 ; 000396.log size: 0 ; 000401.log size: 0 ; 000406.log size: 0 ; 000411.log size: 0 ; 000416.log size: 0 ; 000421.log size: 0 ; 000426.log size: 0 ; 000431.log size: 0 ; 000436.log size: 0 ; 000441.log size: 0 ; 000446.log size: 0 ; 000451.log size: 0 ; 000456.log size: 0 ; 000461.log size: 0 ; 000466.log size: 0 ; 000471.log size: 0 ; 000476.log size: 0 ; 000481.log size: 0 ; 000486.log size: 0 ; 000491.log size: 0 ; 000496.log size: 0 ; 000501.log size: 0 ; 000506.log size: 0 ; 000511.log size: 0 ; 000516.log size: 0 ; 000521.log size: 0 ; 000526.log size: 0 ; 000531.log size: 0 ; 000536.log size: 0 ; 000541.log size: 0 ; 000546.log size: 0 ; 000551.log size: 0 ; 000556.log size: 0 ; 000561.log size: 0 ; 000566.log size: 0 ; 000571.log size: 0 ; 000576.log size: 0 ; 000581.log size: 0 ; 000586.log size: 0 ; 000591.log size: 0 ; 000596.log size: 0 ; 000601.log size: 0 ; 000606.log size: 0 ; 000611.log size: 0 ; 000616.log size: 0 ; 000621.log size: 0 ; 000626.log size: 0 ; 000631.log size: 0 ; 000636.log size: 0 ; 000641.log size: 0 ; 000646.log size: 0 ; 000651.log size: 0 ; 000656.log size: 0 ; 000661.log size: 0 ; 000666.log size: 0 ; 000671.log size: 0 ; 000676.log size: 0 ; 000681.log size: 0 ; 000686.log size: 0 ; 000691.log size: 0 ; 000696.log size: 0 ; 000701.log size: 0 ; 000706.log size: 0 ; 000711.log size: 0 ; 000716.log size: 0 ; 000721.log size: 0 ; 000726.log size: 0 ; 000731.log size: 0 ; 000736.log size: 0 ; 000741.log size: 0 ; 000746.log size: 0 ; 000751.log size: 0 ; 000756.log size: 0 ; 000761.log size: 0 ; 000766.log size: 0 ; 000771.log size: 0 ; 000776.log size: 0 ; 000781.log size: 0 ; 000786.log size: 0 ; 000791.log size: 0 ; 000796.log size: 0 ; 000801.log size: 0 ; 000806.log size: 0 ; 000811.log size: 0 ; 000816.log size: 0 ; 000821.log size: 0 ; 000826.log size: 0 ; 000831.log size: 0 ; 000836.log size: 0 ; 000841.log size: 0 ; 000846.log size: 0 ; 000851.log size: 0 ; 000856.log size: 0 ; 000861.log size: 0 ; 000866.log size: 0 ; 000871.log size: 0 ; 000876.log size: 0 ; 000881.log size: 0 ; 000886.log size: 0 ; 000891.log size: 0 ; 000896.log size: 0 ; 000901.log size: 0 ; 000906.log size: 0 ; 000911.log size: 0 ; 000916.log size: 0 ; 000921.log size: 0 ; 000926.log size: 0 ; 000931.log size: 0 ; 000936.log size: 0 ; 000941.log size: 0 ; 000946.log size: 0 ; 000951.log size: 0 ; 000956.log size: 0 ; 000961.log size: 0 ; 000966.log size: 0 ; 000971.log size: 0 ; 000976.log size: 0 ; 000981.log size: 0 ; 000986.log size: 0 ; 000991.log size: 0 ; 000996.log size: 0 ; 001001.log size: 0 ; 001006.log size: 0 ; 001011.log size: 0 ; 001016.log size: 0 ; 001021.log size: 0 ; 001026.log size: 0 ; 001031.log size: 0 ; 001036.log size: 0 ; 001041.log size: 0 ; 001046.log size: 0 ; 001051.log size: 0 ; 001056.log size: 0 ; 001061.log size: 0 ; 001066.log size: 0 ; 001071.log size: 0 ; 001076.log size: 0 ; 001081.log size: 0 ; 001086.log size: 0 ; 001091.log size: 0 ; 001096.log size: 0 ; 001101.log size: 0 ; 001106.log size: 0 ; 001111.log size: 0 ; 001116.log size: 0 ; 001121.log size: 0 ; 001126.log size: 0 ; 001131.log size: 0 ; 001136.log size: 0 ; 001141.log size: 0 ; 001146.log size: 0 ; 001151.log size: 0 ; 001156.log size: 0 ; 001161.log size: 0 ; 001166.log size: 0 ; 001171.log size: 0 ; 001176.log size: 0 ; 001181.log size: 0 ; 001186.log size: 0 ; 001191.log size: 0 ; 001196.log size: 0 ; 001201.log size: 0 ; 001206.log size: 0 ; 001211.log size: 0 ; 001216.log size: 0 ; 001221.log size: 0 ; 001226.log size: 0 ; 001231.log size: 0 ; 001236.log size: 0 ; 001241.log size: 0 ; 001246.log size: 0 ; 001251.log size: 0 ; 001256.log size: 0 ; 001261.log size: 0 ; 001266.log size: 0 ; 001271.log size: 0 ; 001276.log size: 0 ; 001281.log size: 0 ; 001286.log size: 0 ; 001291.log size: 0 ; 001296.log size: 0 ; 001301.log size: 0 ; 001306.log size: 0 ; 001311.log size: 0 ; 001316.log size: 0 ; 001321.log size: 0 ; 001326.log size: 0 ; 001331.log size: 0 ; 001336.log size: 0 ; 001341.log size: 0 ; 001346.log size: 0 ; 001351.log size: 0 ; 001356.log size: 0 ; 001361.log size: 0 ; 001366.log size: 0 ; 001371.log size: 0 ; 001376.log size: 0 ; 001381.log size: 0 ; 001386.log size: 0 ; 001391.log size: 0 ; 001396.log size: 0 ; 001401.log size: 0 ; 001406.log size: 0 ; 001411.log size: 0 ; 001416.log size: 0 ; 001421.log size: 0 ; 001426.log size: 0 ; 001431.log size: 0 ; 001436.log size: 0 ; 001441.log size: 0 ; 001446.log size: 0 ; 001451.log size: 0 ; 001456.log size: 0 ; 001461.log size: 0 ; 001466.log size: 0 ; 001471.log size: 0 ; 001476.log size: 0 ; 001481.log size: 0 ; 001486.log size: 0 ; 001491.log size: 0 ; 001496.log size: 0 ; 001501.log size: 0 ; 001506.log size: 0 ; 001511.log size: 0 ; 001516.log size: 0 ; 001521.log size: 0 ; 001526.log size: 0 ; 001531.log size: 0 ; 001536.log size: 0 ; 001541.log size: 0 ; 001546.log size: 0 ; 
+2026/05/12-23:19:27.742545 36                         Options.error_if_exists: 0
+2026/05/12-23:19:27.742547 36                       Options.create_if_missing: 1
+2026/05/12-23:19:27.742548 36                         Options.paranoid_checks: 1
+2026/05/12-23:19:27.742549 36             Options.flush_verify_memtable_count: 1
+2026/05/12-23:19:27.742550 36                               Options.track_and_verify_wals_in_manifest: 0
+2026/05/12-23:19:27.742550 36                                     Options.env: 0x74c8843772c0
+2026/05/12-23:19:27.742552 36                                      Options.fs: PosixFileSystem
+2026/05/12-23:19:27.742553 36                                Options.info_log: 0x74c7cd250140
+2026/05/12-23:19:27.742553 36                Options.max_file_opening_threads: 16
+2026/05/12-23:19:27.742554 36                              Options.statistics: (nil)
+2026/05/12-23:19:27.742555 36                               Options.use_fsync: 0
+2026/05/12-23:19:27.742556 36                       Options.max_log_file_size: 0
+2026/05/12-23:19:27.742556 36                  Options.max_manifest_file_size: 1073741824
+2026/05/12-23:19:27.742557 36                   Options.log_file_time_to_roll: 0
+2026/05/12-23:19:27.742558 36                       Options.keep_log_file_num: 1000
+2026/05/12-23:19:27.742558 36                    Options.recycle_log_file_num: 0
+2026/05/12-23:19:27.742559 36                         Options.allow_fallocate: 1
+2026/05/12-23:19:27.742560 36                        Options.allow_mmap_reads: 0
+2026/05/12-23:19:27.742560 36                       Options.allow_mmap_writes: 0
+2026/05/12-23:19:27.742561 36                        Options.use_direct_reads: 0
+2026/05/12-23:19:27.742562 36                        Options.use_direct_io_for_flush_and_compaction: 0
+2026/05/12-23:19:27.742562 36          Options.create_missing_column_families: 1
+2026/05/12-23:19:27.742563 36                              Options.db_log_dir: 
+2026/05/12-23:19:27.742564 36                                 Options.wal_dir: 
+2026/05/12-23:19:27.742565 36                Options.table_cache_numshardbits: 6
+2026/05/12-23:19:27.742565 36                         Options.WAL_ttl_seconds: 0
+2026/05/12-23:19:27.742566 36                       Options.WAL_size_limit_MB: 0
+2026/05/12-23:19:27.742567 36                        Options.max_write_batch_group_size_bytes: 1048576
+2026/05/12-23:19:27.742567 36             Options.manifest_preallocation_size: 4194304
+2026/05/12-23:19:27.743025 36                     Options.is_fd_close_on_exec: 1
+2026/05/12-23:19:27.743027 36                   Options.advise_random_on_open: 1
+2026/05/12-23:19:27.743028 36                   Options.experimental_mempurge_threshold: 0.000000
+2026/05/12-23:19:27.743031 36                    Options.db_write_buffer_size: 0
+2026/05/12-23:19:27.743032 36                    Options.write_buffer_manager: 0x74c7cd205280
+2026/05/12-23:19:27.743033 36         Options.access_hint_on_compaction_start: 1
+2026/05/12-23:19:27.743034 36  Options.new_table_reader_for_compaction_inputs: 0
+2026/05/12-23:19:27.743034 36           Options.random_access_max_buffer_size: 1048576
+2026/05/12-23:19:27.743035 36                      Options.use_adaptive_mutex: 0
+2026/05/12-23:19:27.743036 36                            Options.rate_limiter: (nil)
+2026/05/12-23:19:27.743038 36     Options.sst_file_manager.rate_bytes_per_sec: 0
+2026/05/12-23:19:27.743039 36                       Options.wal_recovery_mode: 2
+2026/05/12-23:19:27.743039 36                  Options.enable_thread_tracking: 0
+2026/05/12-23:19:27.743040 36                  Options.enable_pipelined_write: 0
+2026/05/12-23:19:27.743041 36                  Options.unordered_write: 0
+2026/05/12-23:19:27.743041 36         Options.allow_concurrent_memtable_write: 1
+2026/05/12-23:19:27.743042 36      Options.enable_write_thread_adaptive_yield: 1
+2026/05/12-23:19:27.743043 36             Options.write_thread_max_yield_usec: 100
+2026/05/12-23:19:27.743043 36            Options.write_thread_slow_yield_usec: 3
+2026/05/12-23:19:27.743044 36                               Options.row_cache: None
+2026/05/12-23:19:27.743045 36                              Options.wal_filter: None
+2026/05/12-23:19:27.743046 36             Options.avoid_flush_during_recovery: 0
+2026/05/12-23:19:27.743046 36             Options.allow_ingest_behind: 0
+2026/05/12-23:19:27.743047 36             Options.preserve_deletes: 0
+2026/05/12-23:19:27.743047 36             Options.two_write_queues: 0
+2026/05/12-23:19:27.743048 36             Options.manual_wal_flush: 0
+2026/05/12-23:19:27.743049 36             Options.atomic_flush: 0
+2026/05/12-23:19:27.743049 36             Options.avoid_unnecessary_blocking_io: 0
+2026/05/12-23:19:27.743050 36                 Options.persist_stats_to_disk: 0
+2026/05/12-23:19:27.743051 36                 Options.write_dbid_to_manifest: 0
+2026/05/12-23:19:27.743051 36                 Options.log_readahead_size: 0
+2026/05/12-23:19:27.743052 36                 Options.file_checksum_gen_factory: Unknown
+2026/05/12-23:19:27.743053 36                 Options.best_efforts_recovery: 0
+2026/05/12-23:19:27.743053 36                Options.max_bgerror_resume_count: 2147483647
+2026/05/12-23:19:27.743054 36            Options.bgerror_resume_retry_interval: 1000000
+2026/05/12-23:19:27.743055 36             Options.allow_data_in_errors: 0
+2026/05/12-23:19:27.743055 36             Options.db_host_id: __hostname__
+2026/05/12-23:19:27.743056 36             Options.max_background_jobs: 2
+2026/05/12-23:19:27.743057 36             Options.max_background_compactions: -1
+2026/05/12-23:19:27.743058 36             Options.max_subcompactions: 1
+2026/05/12-23:19:27.743058 36             Options.avoid_flush_during_shutdown: 0
+2026/05/12-23:19:27.743059 36           Options.writable_file_max_buffer_size: 1048576
+2026/05/12-23:19:27.743060 36             Options.delayed_write_rate : 16777216
+2026/05/12-23:19:27.743060 36             Options.max_total_wal_size: 0
+2026/05/12-23:19:27.743061 36             Options.delete_obsolete_files_period_micros: 21600000000
+2026/05/12-23:19:27.743062 36                   Options.stats_dump_period_sec: 600
+2026/05/12-23:19:27.743063 36                 Options.stats_persist_period_sec: 600
+2026/05/12-23:19:27.743063 36                 Options.stats_history_buffer_size: 1048576
+2026/05/12-23:19:27.743064 36                          Options.max_open_files: -1
+2026/05/12-23:19:27.743064 36                          Options.bytes_per_sync: 0
+2026/05/12-23:19:27.743520 36                      Options.wal_bytes_per_sync: 0
+2026/05/12-23:19:27.743521 36                   Options.strict_bytes_per_sync: 0
+2026/05/12-23:19:27.743523 36       Options.compaction_readahead_size: 0
+2026/05/12-23:19:27.743524 36                  Options.max_background_flushes: 1
+2026/05/12-23:19:27.743525 36 Compression algorithms supported:
+2026/05/12-23:19:27.743526 36 	kZSTDNotFinalCompression supported: 1
+2026/05/12-23:19:27.743528 36 	kZSTD supported: 1
+2026/05/12-23:19:27.743529 36 	kXpressCompression supported: 0
+2026/05/12-23:19:27.743529 36 	kLZ4HCCompression supported: 0
+2026/05/12-23:19:27.743530 36 	kLZ4Compression supported: 0
+2026/05/12-23:19:27.743531 36 	kBZip2Compression supported: 0
+2026/05/12-23:19:27.743532 36 	kZlibCompression supported: 0
+2026/05/12-23:19:27.743532 36 	kSnappyCompression supported: 0
+2026/05/12-23:19:27.743534 36 Fast CRC32 supported: Not supported on x86
+2026/05/12-23:19:27.756163 36 [db/version_set.cc:4888] Recovering from manifest file: /var/lib/milvus/rdb_data/MANIFEST-001545
+2026/05/12-23:19:27.759317 36 [db/column_family.cc:605] --------------- Options for column family [default]:
+2026/05/12-23:19:27.759332 36               Options.comparator: leveldb.BytewiseComparator
+2026/05/12-23:19:27.759334 36           Options.merge_operator: None
+2026/05/12-23:19:27.759335 36        Options.compaction_filter: None
+2026/05/12-23:19:27.759336 36        Options.compaction_filter_factory: None
+2026/05/12-23:19:27.759337 36  Options.sst_partitioner_factory: None
+2026/05/12-23:19:27.759338 36         Options.memtable_factory: SkipListFactory
+2026/05/12-23:19:27.759339 36            Options.table_factory: BlockBasedTable
+2026/05/12-23:19:27.759366 36            table_factory options:   flush_block_policy_factory: FlushBlockBySizePolicyFactory (0x74c7cd214400)
+  cache_index_and_filter_blocks: 0
+  cache_index_and_filter_blocks_with_high_priority: 1
+  pin_l0_filter_and_index_blocks_in_cache: 0
+  pin_top_level_index_and_filter: 1
+  index_type: 0
+  data_block_index_type: 0
+  index_shortening: 1
+  data_block_hash_table_util_ratio: 0.750000
+  hash_index_allow_collision: 1
+  checksum: 1
+  no_block_cache: 0
+  block_cache: 0x74c7cd205010
+  block_cache_name: LRUCache
+  block_cache_options:
+    capacity : 1502536826
+    num_shard_bits : 6
+    strict_capacity_limit : 0
+    memory_allocator : None
+    high_pri_pool_ratio: 0.500
+  block_cache_compressed: (nil)
+  persistent_cache: (nil)
+  block_size: 65536
+  block_size_deviation: 10
+  block_restart_interval: 16
+  index_block_restart_interval: 1
+  metadata_block_size: 4096
+  partition_filters: 0
+  use_delta_encoding: 1
+  filter_policy: nullptr
+  whole_key_filtering: 1
+  verify_compression: 0
+  read_amp_bytes_per_bit: 0
+  format_version: 5
+  enable_index_compression: 1
+  block_align: 0
+  max_auto_readahead_size: 262144
+  prepopulate_block_cache: 0
+2026/05/12-23:19:27.759370 36        Options.write_buffer_size: 67108864
+2026/05/12-23:19:27.759371 36  Options.max_write_buffer_number: 2
+2026/05/12-23:19:27.759372 36        Options.compression[0]: NoCompression
+2026/05/12-23:19:27.759374 36        Options.compression[1]: NoCompression
+2026/05/12-23:19:27.759375 36        Options.compression[2]: ZSTD
+2026/05/12-23:19:27.759376 36        Options.compression[3]: ZSTD
+2026/05/12-23:19:27.759377 36        Options.compression[4]: ZSTD
+2026/05/12-23:19:27.759377 36                  Options.bottommost_compression: Disabled
+2026/05/12-23:19:27.759378 36       Options.prefix_extractor: nullptr
+2026/05/12-23:19:27.759379 36   Options.memtable_insert_with_hint_prefix_extractor: nullptr
+2026/05/12-23:19:27.759380 36             Options.num_levels: 5
+2026/05/12-23:19:27.759381 36        Options.min_write_buffer_number_to_merge: 1
+2026/05/12-23:19:27.759382 36     Options.max_write_buffer_number_to_maintain: 0
+2026/05/12-23:19:27.759382 36     Options.max_write_buffer_size_to_maintain: 0
+2026/05/12-23:19:27.759383 36            Options.bottommost_compression_opts.window_bits: -14
+2026/05/12-23:19:27.759384 36                  Options.bottommost_compression_opts.level: 32767
+2026/05/12-23:19:27.759921 36               Options.bottommost_compression_opts.strategy: 0
+2026/05/12-23:19:27.759931 36         Options.bottommost_compression_opts.max_dict_bytes: 0
+2026/05/12-23:19:27.759932 36         Options.bottommost_compression_opts.zstd_max_train_bytes: 0
+2026/05/12-23:19:27.759934 36         Options.bottommost_compression_opts.parallel_threads: 1
+2026/05/12-23:19:27.759935 36                  Options.bottommost_compression_opts.enabled: false
+2026/05/12-23:19:27.759937 36         Options.bottommost_compression_opts.max_dict_buffer_bytes: 0
+2026/05/12-23:19:27.759938 36            Options.compression_opts.window_bits: -14
+2026/05/12-23:19:27.759939 36                  Options.compression_opts.level: 32767
+2026/05/12-23:19:27.759941 36               Options.compression_opts.strategy: 0
+2026/05/12-23:19:27.759942 36         Options.compression_opts.max_dict_bytes: 0
+2026/05/12-23:19:27.759943 36         Options.compression_opts.zstd_max_train_bytes: 0
+2026/05/12-23:19:27.759944 36         Options.compression_opts.parallel_threads: 1
+2026/05/12-23:19:27.759945 36                  Options.compression_opts.enabled: false
+2026/05/12-23:19:27.759946 36         Options.compression_opts.max_dict_buffer_bytes: 0
+2026/05/12-23:19:27.759947 36      Options.level0_file_num_compaction_trigger: 4
+2026/05/12-23:19:27.759948 36          Options.level0_slowdown_writes_trigger: 20
+2026/05/12-23:19:27.759950 36              Options.level0_stop_writes_trigger: 36
+2026/05/12-23:19:27.759951 36                   Options.target_file_size_base: 67108864
+2026/05/12-23:19:27.759952 36             Options.target_file_size_multiplier: 2
+2026/05/12-23:19:27.759953 36                Options.max_bytes_for_level_base: 268435456
+2026/05/12-23:19:27.759954 36 Options.level_compaction_dynamic_level_bytes: 0
+2026/05/12-23:19:27.759956 36          Options.max_bytes_for_level_multiplier: 10.000000
+2026/05/12-23:19:27.759961 36 Options.max_bytes_for_level_multiplier_addtl[0]: 1
+2026/05/12-23:19:27.759962 36 Options.max_bytes_for_level_multiplier_addtl[1]: 1
+2026/05/12-23:19:27.759963 36 Options.max_bytes_for_level_multiplier_addtl[2]: 1
+2026/05/12-23:19:27.759964 36 Options.max_bytes_for_level_multiplier_addtl[3]: 1
+2026/05/12-23:19:27.759965 36 Options.max_bytes_for_level_multiplier_addtl[4]: 1
+2026/05/12-23:19:27.759967 36 Options.max_bytes_for_level_multiplier_addtl[5]: 1
+2026/05/12-23:19:27.759968 36 Options.max_bytes_for_level_multiplier_addtl[6]: 1
+2026/05/12-23:19:27.759969 36       Options.max_sequential_skip_in_iterations: 8
+2026/05/12-23:19:27.759970 36                    Options.max_compaction_bytes: 1677721600
+2026/05/12-23:19:27.759971 36                        Options.arena_block_size: 1048576
+2026/05/12-23:19:27.759972 36   Options.soft_pending_compaction_bytes_limit: 68719476736
+2026/05/12-23:19:27.759974 36   Options.hard_pending_compaction_bytes_limit: 274877906944
+2026/05/12-23:19:27.759975 36       Options.rate_limit_delay_max_milliseconds: 100
+2026/05/12-23:19:27.759976 36                Options.disable_auto_compactions: 0
+2026/05/12-23:19:27.759981 36                        Options.compaction_style: kCompactionStyleLevel
+2026/05/12-23:19:27.759984 36                          Options.compaction_pri: kMinOverlappingRatio
+2026/05/12-23:19:27.759985 36 Options.compaction_options_universal.size_ratio: 1
+2026/05/12-23:19:27.759986 36 Options.compaction_options_universal.min_merge_width: 2
+2026/05/12-23:19:27.759987 36 Options.compaction_options_universal.max_merge_width: 4294967295
+2026/05/12-23:19:27.759988 36 Options.compaction_options_universal.max_size_amplification_percent: 200
+2026/05/12-23:19:27.759990 36 Options.compaction_options_universal.compression_size_percent: -1
+2026/05/12-23:19:27.759991 36 Options.compaction_options_universal.stop_style: kCompactionStopStyleTotalSize
+2026/05/12-23:19:27.759992 36 Options.compaction_options_fifo.max_table_files_size: 1073741824
+2026/05/12-23:19:27.759994 36 Options.compaction_options_fifo.allow_compaction: 0
+2026/05/12-23:19:27.760005 36                   Options.table_properties_collectors: 
+2026/05/12-23:19:27.760695 36                   Options.inplace_update_support: 0
+2026/05/12-23:19:27.760699 36                 Options.inplace_update_num_locks: 10000
+2026/05/12-23:19:27.760700 36               Options.memtable_prefix_bloom_size_ratio: 0.000000
+2026/05/12-23:19:27.760703 36               Options.memtable_whole_key_filtering: 0
+2026/05/12-23:19:27.760704 36   Options.memtable_huge_page_size: 0
+2026/05/12-23:19:27.760705 36                           Options.bloom_locality: 0
+2026/05/12-23:19:27.760706 36                    Options.max_successive_merges: 0
+2026/05/12-23:19:27.760706 36                Options.optimize_filters_for_hits: 0
+2026/05/12-23:19:27.760707 36                Options.paranoid_file_checks: 0
+2026/05/12-23:19:27.760708 36                Options.force_consistency_checks: 1
+2026/05/12-23:19:27.760709 36                Options.report_bg_io_stats: 0
+2026/05/12-23:19:27.760710 36                               Options.ttl: 2592000
+2026/05/12-23:19:27.760711 36          Options.periodic_compaction_seconds: 0
+2026/05/12-23:19:27.760711 36                       Options.enable_blob_files: false
+2026/05/12-23:19:27.760712 36                           Options.min_blob_size: 0
+2026/05/12-23:19:27.760713 36                          Options.blob_file_size: 268435456
+2026/05/12-23:19:27.760715 36                   Options.blob_compression_type: NoCompression
+2026/05/12-23:19:27.760716 36          Options.enable_blob_garbage_collection: false
+2026/05/12-23:19:27.760717 36      Options.blob_garbage_collection_age_cutoff: 0.250000
+2026/05/12-23:19:27.760718 36 Options.blob_garbage_collection_force_threshold: 1.000000
+2026/05/12-23:19:27.760719 36          Options.blob_compaction_readahead_size: 0
+2026/05/12-23:19:27.762173 36 [db/column_family.cc:605] --------------- Options for column family [properties]:
+2026/05/12-23:19:27.762177 36               Options.comparator: leveldb.BytewiseComparator
+2026/05/12-23:19:27.762178 36           Options.merge_operator: None
+2026/05/12-23:19:27.762179 36        Options.compaction_filter: None
+2026/05/12-23:19:27.762179 36        Options.compaction_filter_factory: None
+2026/05/12-23:19:27.762180 36  Options.sst_partitioner_factory: None
+2026/05/12-23:19:27.762180 36         Options.memtable_factory: SkipListFactory
+2026/05/12-23:19:27.762181 36            Options.table_factory: BlockBasedTable
+2026/05/12-23:19:27.762197 36            table_factory options:   flush_block_policy_factory: FlushBlockBySizePolicyFactory (0x74c7cd214400)
+  cache_index_and_filter_blocks: 0
+  cache_index_and_filter_blocks_with_high_priority: 1
+  pin_l0_filter_and_index_blocks_in_cache: 0
+  pin_top_level_index_and_filter: 1
+  index_type: 0
+  data_block_index_type: 0
+  index_shortening: 1
+  data_block_hash_table_util_ratio: 0.750000
+  hash_index_allow_collision: 1
+  checksum: 1
+  no_block_cache: 0
+  block_cache: 0x74c7cd205010
+  block_cache_name: LRUCache
+  block_cache_options:
+    capacity : 1502536826
+    num_shard_bits : 6
+    strict_capacity_limit : 0
+    memory_allocator : None
+    high_pri_pool_ratio: 0.500
+  block_cache_compressed: (nil)
+  persistent_cache: (nil)
+  block_size: 65536
+  block_size_deviation: 10
+  block_restart_interval: 16
+  index_block_restart_interval: 1
+  metadata_block_size: 4096
+  partition_filters: 0
+  use_delta_encoding: 1
+  filter_policy: nullptr
+  whole_key_filtering: 1
+  verify_compression: 0
+  read_amp_bytes_per_bit: 0
+  format_version: 5
+  enable_index_compression: 1
+  block_align: 0
+  max_auto_readahead_size: 262144
+  prepopulate_block_cache: 0
+2026/05/12-23:19:27.762200 36        Options.write_buffer_size: 67108864
+2026/05/12-23:19:27.762201 36  Options.max_write_buffer_number: 2
+2026/05/12-23:19:27.762201 36        Options.compression[0]: NoCompression
+2026/05/12-23:19:27.762202 36        Options.compression[1]: NoCompression
+2026/05/12-23:19:27.762203 36        Options.compression[2]: ZSTD
+2026/05/12-23:19:27.762203 36        Options.compression[3]: ZSTD
+2026/05/12-23:19:27.762204 36        Options.compression[4]: ZSTD
+2026/05/12-23:19:27.762757 36                  Options.bottommost_compression: Disabled
+2026/05/12-23:19:27.762766 36       Options.prefix_extractor: nullptr
+2026/05/12-23:19:27.762767 36   Options.memtable_insert_with_hint_prefix_extractor: nullptr
+2026/05/12-23:19:27.762768 36             Options.num_levels: 5
+2026/05/12-23:19:27.762769 36        Options.min_write_buffer_number_to_merge: 1
+2026/05/12-23:19:27.762769 36     Options.max_write_buffer_number_to_maintain: 0
+2026/05/12-23:19:27.762770 36     Options.max_write_buffer_size_to_maintain: 0
+2026/05/12-23:19:27.762770 36            Options.bottommost_compression_opts.window_bits: -14
+2026/05/12-23:19:27.762771 36                  Options.bottommost_compression_opts.level: 32767
+2026/05/12-23:19:27.762772 36               Options.bottommost_compression_opts.strategy: 0
+2026/05/12-23:19:27.762772 36         Options.bottommost_compression_opts.max_dict_bytes: 0
+2026/05/12-23:19:27.762773 36         Options.bottommost_compression_opts.zstd_max_train_bytes: 0
+2026/05/12-23:19:27.762773 36         Options.bottommost_compression_opts.parallel_threads: 1
+2026/05/12-23:19:27.762774 36                  Options.bottommost_compression_opts.enabled: false
+2026/05/12-23:19:27.762775 36         Options.bottommost_compression_opts.max_dict_buffer_bytes: 0
+2026/05/12-23:19:27.762775 36            Options.compression_opts.window_bits: -14
+2026/05/12-23:19:27.762776 36                  Options.compression_opts.level: 32767
+2026/05/12-23:19:27.762776 36               Options.compression_opts.strategy: 0
+2026/05/12-23:19:27.762777 36         Options.compression_opts.max_dict_bytes: 0
+2026/05/12-23:19:27.762777 36         Options.compression_opts.zstd_max_train_bytes: 0
+2026/05/12-23:19:27.762778 36         Options.compression_opts.parallel_threads: 1
+2026/05/12-23:19:27.762778 36                  Options.compression_opts.enabled: false
+2026/05/12-23:19:27.762779 36         Options.compression_opts.max_dict_buffer_bytes: 0
+2026/05/12-23:19:27.762779 36      Options.level0_file_num_compaction_trigger: 4
+2026/05/12-23:19:27.762780 36          Options.level0_slowdown_writes_trigger: 20
+2026/05/12-23:19:27.762781 36              Options.level0_stop_writes_trigger: 36
+2026/05/12-23:19:27.762781 36                   Options.target_file_size_base: 67108864
+2026/05/12-23:19:27.762782 36             Options.target_file_size_multiplier: 2
+2026/05/12-23:19:27.762782 36                Options.max_bytes_for_level_base: 268435456
+2026/05/12-23:19:27.762783 36 Options.level_compaction_dynamic_level_bytes: 0
+2026/05/12-23:19:27.762783 36          Options.max_bytes_for_level_multiplier: 10.000000
+2026/05/12-23:19:27.762787 36 Options.max_bytes_for_level_multiplier_addtl[0]: 1
+2026/05/12-23:19:27.762788 36 Options.max_bytes_for_level_multiplier_addtl[1]: 1
+2026/05/12-23:19:27.762788 36 Options.max_bytes_for_level_multiplier_addtl[2]: 1
+2026/05/12-23:19:27.762789 36 Options.max_bytes_for_level_multiplier_addtl[3]: 1
+2026/05/12-23:19:27.762789 36 Options.max_bytes_for_level_multiplier_addtl[4]: 1
+2026/05/12-23:19:27.762790 36 Options.max_bytes_for_level_multiplier_addtl[5]: 1
+2026/05/12-23:19:27.762790 36 Options.max_bytes_for_level_multiplier_addtl[6]: 1
+2026/05/12-23:19:27.762791 36       Options.max_sequential_skip_in_iterations: 8
+2026/05/12-23:19:27.762791 36                    Options.max_compaction_bytes: 1677721600
+2026/05/12-23:19:27.762792 36                        Options.arena_block_size: 1048576
+2026/05/12-23:19:27.762793 36   Options.soft_pending_compaction_bytes_limit: 68719476736
+2026/05/12-23:19:27.762793 36   Options.hard_pending_compaction_bytes_limit: 274877906944
+2026/05/12-23:19:27.762794 36       Options.rate_limit_delay_max_milliseconds: 100
+2026/05/12-23:19:27.762794 36                Options.disable_auto_compactions: 0
+2026/05/12-23:19:27.762799 36                        Options.compaction_style: kCompactionStyleLevel
+2026/05/12-23:19:27.762800 36                          Options.compaction_pri: kMinOverlappingRatio
+2026/05/12-23:19:27.762801 36 Options.compaction_options_universal.size_ratio: 1
+2026/05/12-23:19:27.763325 36 Options.compaction_options_universal.min_merge_width: 2
+2026/05/12-23:19:27.763330 36 Options.compaction_options_universal.max_merge_width: 4294967295
+2026/05/12-23:19:27.763331 36 Options.compaction_options_universal.max_size_amplification_percent: 200
+2026/05/12-23:19:27.763332 36 Options.compaction_options_universal.compression_size_percent: -1
+2026/05/12-23:19:27.763334 36 Options.compaction_options_universal.stop_style: kCompactionStopStyleTotalSize
+2026/05/12-23:19:27.763335 36 Options.compaction_options_fifo.max_table_files_size: 1073741824
+2026/05/12-23:19:27.763336 36 Options.compaction_options_fifo.allow_compaction: 0
+2026/05/12-23:19:27.763346 36                   Options.table_properties_collectors: 
+2026/05/12-23:19:27.763347 36                   Options.inplace_update_support: 0
+2026/05/12-23:19:27.763347 36                 Options.inplace_update_num_locks: 10000
+2026/05/12-23:19:27.763348 36               Options.memtable_prefix_bloom_size_ratio: 0.000000
+2026/05/12-23:19:27.763349 36               Options.memtable_whole_key_filtering: 0
+2026/05/12-23:19:27.763350 36   Options.memtable_huge_page_size: 0
+2026/05/12-23:19:27.763350 36                           Options.bloom_locality: 0
+2026/05/12-23:19:27.763351 36                    Options.max_successive_merges: 0
+2026/05/12-23:19:27.763351 36                Options.optimize_filters_for_hits: 0
+2026/05/12-23:19:27.763352 36                Options.paranoid_file_checks: 0
+2026/05/12-23:19:27.763353 36                Options.force_consistency_checks: 1
+2026/05/12-23:19:27.763353 36                Options.report_bg_io_stats: 0
+2026/05/12-23:19:27.763354 36                               Options.ttl: 2592000
+2026/05/12-23:19:27.763354 36          Options.periodic_compaction_seconds: 0
+2026/05/12-23:19:27.763355 36                       Options.enable_blob_files: false
+2026/05/12-23:19:27.763355 36                           Options.min_blob_size: 0
+2026/05/12-23:19:27.763356 36                          Options.blob_file_size: 268435456
+2026/05/12-23:19:27.763357 36                   Options.blob_compression_type: NoCompression
+2026/05/12-23:19:27.763358 36          Options.enable_blob_garbage_collection: false
+2026/05/12-23:19:27.763358 36      Options.blob_garbage_collection_age_cutoff: 0.250000
+2026/05/12-23:19:27.763359 36 Options.blob_garbage_collection_force_threshold: 1.000000
+2026/05/12-23:19:27.763360 36          Options.blob_compaction_readahead_size: 0
+2026/05/12-23:19:27.767869 36 [db/version_set.cc:4928] Recovered from manifest file:/var/lib/milvus/rdb_data/MANIFEST-001545 succeeded,manifest_file_number is 1545, next_file_number is 1547, last_sequence is 0, log_number is 1542,prev_log_number is 0,max_column_family is 1,min_log_number_to_keep is 0
+2026/05/12-23:19:27.767878 36 [db/version_set.cc:4943] Column family [default] (ID 0), log number is 1542
+2026/05/12-23:19:27.767879 36 [db/version_set.cc:4943] Column family [properties] (ID 1), log number is 1542
+2026/05/12-23:19:27.777973 36 [db/version_set.cc:4409] Creating manifest 1549
+2026/05/12-23:19:27.805153 36 EVENT_LOG_v1 {"time_micros": 1778627967805125, "job": 1, "event": "recovery_started", "wal_files": [311, 316, 321, 326, 331, 336, 341, 346, 351, 356, 361, 366, 371, 376, 381, 386, 391, 396, 401, 406, 411, 416, 421, 426, 431, 436, 441, 446, 451, 456, 461, 466, 471, 476, 481, 486, 491, 496, 501, 506, 511, 516, 521, 526, 531, 536, 541, 546, 551, 556, 561, 566, 571, 576, 581, 586, 591, 596, 601, 606, 611, 616, 621, 626, 631, 636, 641, 646, 651, 656, 661, 666, 671, 676, 681, 686, 691, 696, 701, 706, 711, 716, 721, 726, 731, 736, 741, 746, 751, 756, 761, 766, 771, 776, 781, 786, 791, 796, 801, 806, 811, 816, 821, 826, 831, 836, 841, 846, 851, 856, 861, 866, 871, 876, 881, 886, 891, 896, 901, 906, 911, 916, 921, 926, 931, 936, 941, 946, 951, 956, 961, 966, 971, 976, 981, 986, 991, 996, 1001, 1006, 1011, 1016, 1021, 1026, 1031, 1036, 1041, 1046, 1051, 1056, 1061, 1066, 1071, 1076, 1081, 1086, 1091, 1096, 1101, 1106, 1111, 1116, 1121, 1126, 1131, 1136, 1141, 1146, 1151, 1156, 1161, 1166, 1171, 1176, 1181, 1186, 1191, 1196, 1201, 1206, 1211, 1216, 1221, 1226, 1231, 1236, 1241, 1246, 1251, 1256, 1261, 1266, 1271, 1276, 1281, 1286, 1291, 1296, 1301, 1306, 1311, 1316, 1321, 1326, 1331, 1336, 1341, 1346, 1351, 1356, 1361, 1366, 1371, 1376, 1381, 1386, 1391, 1396, 1401, 1406, 1411, 1416, 1421, 1426, 1431, 1436, 1441, 1446, 1451, 1456, 1461, 1466, 1471, 1476, 1481, 1486, 1491, 1496, 1501, 1506, 1511, 1516, 1521, 1526, 1531, 1536, 1541, 1546]}
+2026/05/12-23:19:27.805158 36 [db/db_impl/db_impl_open.cc:874] Skipping log #311 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805160 36 [db/db_impl/db_impl_open.cc:874] Skipping log #316 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805160 36 [db/db_impl/db_impl_open.cc:874] Skipping log #321 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805161 36 [db/db_impl/db_impl_open.cc:874] Skipping log #326 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805162 36 [db/db_impl/db_impl_open.cc:874] Skipping log #331 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805163 36 [db/db_impl/db_impl_open.cc:874] Skipping log #336 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805163 36 [db/db_impl/db_impl_open.cc:874] Skipping log #341 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805164 36 [db/db_impl/db_impl_open.cc:874] Skipping log #346 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805165 36 [db/db_impl/db_impl_open.cc:874] Skipping log #351 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805166 36 [db/db_impl/db_impl_open.cc:874] Skipping log #356 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805166 36 [db/db_impl/db_impl_open.cc:874] Skipping log #361 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805167 36 [db/db_impl/db_impl_open.cc:874] Skipping log #366 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805168 36 [db/db_impl/db_impl_open.cc:874] Skipping log #371 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805169 36 [db/db_impl/db_impl_open.cc:874] Skipping log #376 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805169 36 [db/db_impl/db_impl_open.cc:874] Skipping log #381 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805170 36 [db/db_impl/db_impl_open.cc:874] Skipping log #386 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805171 36 [db/db_impl/db_impl_open.cc:874] Skipping log #391 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805171 36 [db/db_impl/db_impl_open.cc:874] Skipping log #396 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805172 36 [db/db_impl/db_impl_open.cc:874] Skipping log #401 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805173 36 [db/db_impl/db_impl_open.cc:874] Skipping log #406 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805173 36 [db/db_impl/db_impl_open.cc:874] Skipping log #411 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805682 36 [db/db_impl/db_impl_open.cc:874] Skipping log #416 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805684 36 [db/db_impl/db_impl_open.cc:874] Skipping log #421 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805685 36 [db/db_impl/db_impl_open.cc:874] Skipping log #426 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805686 36 [db/db_impl/db_impl_open.cc:874] Skipping log #431 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805687 36 [db/db_impl/db_impl_open.cc:874] Skipping log #436 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805688 36 [db/db_impl/db_impl_open.cc:874] Skipping log #441 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805688 36 [db/db_impl/db_impl_open.cc:874] Skipping log #446 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805689 36 [db/db_impl/db_impl_open.cc:874] Skipping log #451 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805690 36 [db/db_impl/db_impl_open.cc:874] Skipping log #456 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805690 36 [db/db_impl/db_impl_open.cc:874] Skipping log #461 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805691 36 [db/db_impl/db_impl_open.cc:874] Skipping log #466 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805692 36 [db/db_impl/db_impl_open.cc:874] Skipping log #471 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805693 36 [db/db_impl/db_impl_open.cc:874] Skipping log #476 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805693 36 [db/db_impl/db_impl_open.cc:874] Skipping log #481 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805694 36 [db/db_impl/db_impl_open.cc:874] Skipping log #486 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805695 36 [db/db_impl/db_impl_open.cc:874] Skipping log #491 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805695 36 [db/db_impl/db_impl_open.cc:874] Skipping log #496 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805696 36 [db/db_impl/db_impl_open.cc:874] Skipping log #501 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805697 36 [db/db_impl/db_impl_open.cc:874] Skipping log #506 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805698 36 [db/db_impl/db_impl_open.cc:874] Skipping log #511 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805698 36 [db/db_impl/db_impl_open.cc:874] Skipping log #516 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805699 36 [db/db_impl/db_impl_open.cc:874] Skipping log #521 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805700 36 [db/db_impl/db_impl_open.cc:874] Skipping log #526 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805700 36 [db/db_impl/db_impl_open.cc:874] Skipping log #531 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805701 36 [db/db_impl/db_impl_open.cc:874] Skipping log #536 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805702 36 [db/db_impl/db_impl_open.cc:874] Skipping log #541 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805703 36 [db/db_impl/db_impl_open.cc:874] Skipping log #546 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805703 36 [db/db_impl/db_impl_open.cc:874] Skipping log #551 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805704 36 [db/db_impl/db_impl_open.cc:874] Skipping log #556 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805705 36 [db/db_impl/db_impl_open.cc:874] Skipping log #561 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805706 36 [db/db_impl/db_impl_open.cc:874] Skipping log #566 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805706 36 [db/db_impl/db_impl_open.cc:874] Skipping log #571 since it is older than min log to keep #1542
+2026/05/12-23:19:27.805707 36 [db/db_impl/db_impl_open.cc:874] Skipping log #576 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806115 36 [db/db_impl/db_impl_open.cc:874] Skipping log #581 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806117 36 [db/db_impl/db_impl_open.cc:874] Skipping log #586 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806118 36 [db/db_impl/db_impl_open.cc:874] Skipping log #591 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806119 36 [db/db_impl/db_impl_open.cc:874] Skipping log #596 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806120 36 [db/db_impl/db_impl_open.cc:874] Skipping log #601 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806120 36 [db/db_impl/db_impl_open.cc:874] Skipping log #606 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806121 36 [db/db_impl/db_impl_open.cc:874] Skipping log #611 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806122 36 [db/db_impl/db_impl_open.cc:874] Skipping log #616 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806123 36 [db/db_impl/db_impl_open.cc:874] Skipping log #621 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806124 36 [db/db_impl/db_impl_open.cc:874] Skipping log #626 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806124 36 [db/db_impl/db_impl_open.cc:874] Skipping log #631 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806125 36 [db/db_impl/db_impl_open.cc:874] Skipping log #636 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806126 36 [db/db_impl/db_impl_open.cc:874] Skipping log #641 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806127 36 [db/db_impl/db_impl_open.cc:874] Skipping log #646 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806128 36 [db/db_impl/db_impl_open.cc:874] Skipping log #651 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806128 36 [db/db_impl/db_impl_open.cc:874] Skipping log #656 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806129 36 [db/db_impl/db_impl_open.cc:874] Skipping log #661 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806130 36 [db/db_impl/db_impl_open.cc:874] Skipping log #666 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806131 36 [db/db_impl/db_impl_open.cc:874] Skipping log #671 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806131 36 [db/db_impl/db_impl_open.cc:874] Skipping log #676 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806132 36 [db/db_impl/db_impl_open.cc:874] Skipping log #681 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806133 36 [db/db_impl/db_impl_open.cc:874] Skipping log #686 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806134 36 [db/db_impl/db_impl_open.cc:874] Skipping log #691 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806135 36 [db/db_impl/db_impl_open.cc:874] Skipping log #696 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806135 36 [db/db_impl/db_impl_open.cc:874] Skipping log #701 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806136 36 [db/db_impl/db_impl_open.cc:874] Skipping log #706 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806137 36 [db/db_impl/db_impl_open.cc:874] Skipping log #711 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806138 36 [db/db_impl/db_impl_open.cc:874] Skipping log #716 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806138 36 [db/db_impl/db_impl_open.cc:874] Skipping log #721 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806139 36 [db/db_impl/db_impl_open.cc:874] Skipping log #726 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806140 36 [db/db_impl/db_impl_open.cc:874] Skipping log #731 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806141 36 [db/db_impl/db_impl_open.cc:874] Skipping log #736 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806720 36 [db/db_impl/db_impl_open.cc:874] Skipping log #741 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806722 36 [db/db_impl/db_impl_open.cc:874] Skipping log #746 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806723 36 [db/db_impl/db_impl_open.cc:874] Skipping log #751 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806725 36 [db/db_impl/db_impl_open.cc:874] Skipping log #756 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806726 36 [db/db_impl/db_impl_open.cc:874] Skipping log #761 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806727 36 [db/db_impl/db_impl_open.cc:874] Skipping log #766 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806728 36 [db/db_impl/db_impl_open.cc:874] Skipping log #771 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806728 36 [db/db_impl/db_impl_open.cc:874] Skipping log #776 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806729 36 [db/db_impl/db_impl_open.cc:874] Skipping log #781 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806730 36 [db/db_impl/db_impl_open.cc:874] Skipping log #786 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806731 36 [db/db_impl/db_impl_open.cc:874] Skipping log #791 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806732 36 [db/db_impl/db_impl_open.cc:874] Skipping log #796 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806732 36 [db/db_impl/db_impl_open.cc:874] Skipping log #801 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806733 36 [db/db_impl/db_impl_open.cc:874] Skipping log #806 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806734 36 [db/db_impl/db_impl_open.cc:874] Skipping log #811 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806735 36 [db/db_impl/db_impl_open.cc:874] Skipping log #816 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806735 36 [db/db_impl/db_impl_open.cc:874] Skipping log #821 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806736 36 [db/db_impl/db_impl_open.cc:874] Skipping log #826 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806737 36 [db/db_impl/db_impl_open.cc:874] Skipping log #831 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806738 36 [db/db_impl/db_impl_open.cc:874] Skipping log #836 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806738 36 [db/db_impl/db_impl_open.cc:874] Skipping log #841 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806739 36 [db/db_impl/db_impl_open.cc:874] Skipping log #846 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806740 36 [db/db_impl/db_impl_open.cc:874] Skipping log #851 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806741 36 [db/db_impl/db_impl_open.cc:874] Skipping log #856 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806741 36 [db/db_impl/db_impl_open.cc:874] Skipping log #861 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806742 36 [db/db_impl/db_impl_open.cc:874] Skipping log #866 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806743 36 [db/db_impl/db_impl_open.cc:874] Skipping log #871 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806744 36 [db/db_impl/db_impl_open.cc:874] Skipping log #876 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806744 36 [db/db_impl/db_impl_open.cc:874] Skipping log #881 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806745 36 [db/db_impl/db_impl_open.cc:874] Skipping log #886 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806746 36 [db/db_impl/db_impl_open.cc:874] Skipping log #891 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806747 36 [db/db_impl/db_impl_open.cc:874] Skipping log #896 since it is older than min log to keep #1542
+2026/05/12-23:19:27.806747 36 [db/db_impl/db_impl_open.cc:874] Skipping log #901 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807212 36 [db/db_impl/db_impl_open.cc:874] Skipping log #906 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807215 36 [db/db_impl/db_impl_open.cc:874] Skipping log #911 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807216 36 [db/db_impl/db_impl_open.cc:874] Skipping log #916 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807218 36 [db/db_impl/db_impl_open.cc:874] Skipping log #921 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807219 36 [db/db_impl/db_impl_open.cc:874] Skipping log #926 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807220 36 [db/db_impl/db_impl_open.cc:874] Skipping log #931 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807221 36 [db/db_impl/db_impl_open.cc:874] Skipping log #936 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807222 36 [db/db_impl/db_impl_open.cc:874] Skipping log #941 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807223 36 [db/db_impl/db_impl_open.cc:874] Skipping log #946 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807224 36 [db/db_impl/db_impl_open.cc:874] Skipping log #951 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807224 36 [db/db_impl/db_impl_open.cc:874] Skipping log #956 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807225 36 [db/db_impl/db_impl_open.cc:874] Skipping log #961 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807226 36 [db/db_impl/db_impl_open.cc:874] Skipping log #966 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807227 36 [db/db_impl/db_impl_open.cc:874] Skipping log #971 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807228 36 [db/db_impl/db_impl_open.cc:874] Skipping log #976 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807229 36 [db/db_impl/db_impl_open.cc:874] Skipping log #981 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807229 36 [db/db_impl/db_impl_open.cc:874] Skipping log #986 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807230 36 [db/db_impl/db_impl_open.cc:874] Skipping log #991 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807231 36 [db/db_impl/db_impl_open.cc:874] Skipping log #996 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807232 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1001 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807233 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1006 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807234 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1011 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807235 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1016 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807235 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1021 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807236 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1026 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807237 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1031 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807238 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1036 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807239 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1041 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807239 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1046 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807240 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1051 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807241 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1056 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807242 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1061 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807754 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1066 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807758 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1071 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807759 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1076 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807761 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1081 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807762 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1086 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807763 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1091 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807764 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1096 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807765 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1101 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807765 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1106 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807766 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1111 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807767 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1116 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807768 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1121 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807769 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1126 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807769 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1131 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807770 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1136 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807771 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1141 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807772 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1146 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807773 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1151 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807774 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1156 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807774 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1161 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807775 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1166 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807776 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1171 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807777 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1176 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807779 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1181 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807779 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1186 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807780 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1191 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807781 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1196 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807782 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1201 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807782 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1206 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807783 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1211 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807784 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1216 since it is older than min log to keep #1542
+2026/05/12-23:19:27.807785 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1221 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808270 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1226 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808272 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1231 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808274 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1236 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808275 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1241 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808276 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1246 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808277 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1251 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808278 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1256 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808279 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1261 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808279 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1266 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808280 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1271 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808281 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1276 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808282 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1281 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808282 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1286 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808283 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1291 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808284 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1296 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808285 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1301 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808285 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1306 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808286 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1311 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808287 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1316 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808287 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1321 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808288 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1326 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808289 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1331 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808290 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1336 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808290 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1341 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808291 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1346 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808292 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1351 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808293 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1356 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808293 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1361 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808294 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1366 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808295 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1371 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808295 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1376 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808296 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1381 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808297 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1386 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808690 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1391 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808692 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1396 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808693 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1401 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808695 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1406 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808696 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1411 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808697 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1416 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808698 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1421 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808698 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1426 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808699 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1431 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808700 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1436 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808701 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1441 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808701 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1446 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808702 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1451 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808703 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1456 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808703 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1461 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808704 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1466 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808705 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1471 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808706 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1476 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808706 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1481 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808707 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1486 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808708 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1491 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808708 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1496 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808709 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1501 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808710 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1506 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808711 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1511 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808711 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1516 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808712 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1521 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808713 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1526 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808713 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1531 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808714 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1536 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808715 36 [db/db_impl/db_impl_open.cc:874] Skipping log #1541 since it is older than min log to keep #1542
+2026/05/12-23:19:27.808719 36 [db/db_impl/db_impl_open.cc:888] Recovering log #1546 mode 2
+2026/05/12-23:19:27.812099 36 [db/version_set.cc:4409] Creating manifest 1550
+2026/05/12-23:19:27.839842 36 EVENT_LOG_v1 {"time_micros": 1778627967839835, "job": 1, "event": "recovery_finished"}
+2026/05/12-23:19:27.881492 36 [db/db_impl/db_impl_open.cc:1820] SstFileManager instance 0x74c7cd255700
+2026/05/12-23:19:27.887544 36 DB pointer 0x74c7cd23cc00
+2026/05/12-23:19:30.888254 58 [db/db_impl/db_impl.cc:1013] ------- DUMPING STATS -------
+2026/05/12-23:19:30.888271 58 [db/db_impl/db_impl.cc:1015] 
+** DB Stats **
+Uptime(secs): 3.1 total, 3.1 interval
+Cumulative writes: 0 writes, 0 keys, 0 commit groups, 0.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 0 writes, 0 syncs, 0.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 0 writes, 0 keys, 0 commit groups, 0.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 0 writes, 0 syncs, 0.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sum      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB
+
+Uptime(secs): 3.1 total, 3.1 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x74c7cd205010#8 capacity: 1.40 GB collections: 1 last_copies: 2 last_secs: 7.5e-05 secs_since: 3
+Block cache entry stats(count,size,portion): Misc(6,0.62 KB,4.25946e-05%)
+
+** Compaction Stats [properties] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sum      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [properties] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB
+
+Uptime(secs): 3.1 total, 3.1 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x74c7cd205010#8 capacity: 1.40 GB collections: 1 last_copies: 2 last_secs: 7.5e-05 secs_since: 3
+Block cache entry stats(count,size,portion): Misc(6,0.62 KB,4.25946e-05%)
+
+** File Read Latency Histogram By Level [default] **
+
+** File Read Latency Histogram By Level [properties] **
+2026/05/12-23:29:30.889422 58 [db/db_impl/db_impl.cc:1013] ------- DUMPING STATS -------
+2026/05/12-23:29:30.889461 58 [db/db_impl/db_impl.cc:1015] 
+** DB Stats **
+Uptime(secs): 603.1 total, 600.0 interval
+Cumulative writes: 0 writes, 0 keys, 0 commit groups, 0.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 0 writes, 0 syncs, 0.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 0 writes, 0 keys, 0 commit groups, 0.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 0 writes, 0 syncs, 0.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sum      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB
+
+Uptime(secs): 603.1 total, 600.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x74c7cd205010#8 capacity: 1.40 GB collections: 2 last_copies: 2 last_secs: 9.4e-05 secs_since: 3
+Block cache entry stats(count,size,portion): DataBlock(1,0.12 KB,8.51893e-06%) Misc(1,0.00 KB,0%)
+
+** Compaction Stats [properties] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sum      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [properties] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB
+
+Uptime(secs): 603.1 total, 600.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x74c7cd205010#8 capacity: 1.40 GB collections: 2 last_copies: 2 last_secs: 9.4e-05 secs_since: 3
+Block cache entry stats(count,size,portion): DataBlock(1,0.12 KB,8.51893e-06%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+
+** File Read Latency Histogram By Level [properties] **
