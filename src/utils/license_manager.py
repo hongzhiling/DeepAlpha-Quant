@@ -30,7 +30,7 @@ logger = get_logger()
 # ==========================================
 LICENSE_SERVER_URL = os.getenv(
     "LICENSE_SERVER_URL",
-    "https://license.deepalpha-quant.com"
+    "http://47.95.140.228:8000"
 )
 
 # 服务器公钥（PEM格式），用于验证服务器响应签名
