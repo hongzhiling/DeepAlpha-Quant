@@ -1,0 +1,43 @@
+# ==========================================
+# DeepAlpha 基础环境配置文件
+# ==========================================
+# 敏感信息请通过环境变量或 .env 文件设置
+# 参考 .env.example 文件
+
+project:
+  name: "DeepAlpha"
+  version: "2.0.0"
+  env: "${ENVIRONMENT:prod}"
+  timezone: "Asia/Shanghai"
+
+database:
+  dolphindb:
+    host: "${DDB_HOST:localhost}"
+    port: ${DDB_PORT:8848}
+    user: "${DDB_USER:admin}"
+    password: "${DDB_PASSWORD:}"
+    db_path: "dfs://DeepAlpha"
+
+  neo4j:
+    uri: "${NEO4J_URI:bolt://localhost:7687}"
+    user: "${NEO4J_USER:neo4j}"
+    password: "${NEO4J_PASSWORD:}"
+
+  redis:
+    host: "${REDIS_HOST:localhost}"
+    port: ${REDIS_PORT:6379}
+    db: ${REDIS_DB:0}
+    password: "${REDIS_PASSWORD:}"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  models: "models/weights"
+  logs: "logs/"
+  mini_qmt: "${MINI_QMT_PATH:D:/XtQuant/userdata_mini}"
+
+llm:
+  provider: "${LLM_PROVIDER:deepseek}"
+  model: "${LLM_MODEL:deepseek-chat}"
+  temperature: 0.1
+  api_key: "${LLM_API_KEY:}"

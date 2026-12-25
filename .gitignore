@@ -1,0 +1,11 @@
+# Cache directories
+__pycache__/
+.pytest_cache/
+
+# Large data files
+data/neo4j/
+data/milvus/
+
+# Log files
+debug.log
+*.log

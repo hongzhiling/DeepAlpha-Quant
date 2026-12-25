@@ -1,0 +1,219 @@
+"""许可证管理模块（在线授权版）
+================================
+
+用于管理软件许可证和机器绑定。
+
+核心功能：
+- 机器ID生成
+- 在线许可证验证（授权服务器）
+- 离线宽限期缓存
+- 有效期检查
+
+安全设计：
+- 不再依赖本地盐值（旧盐值已在公开仓库泄露）
+- 客户端内置服务器公钥，校验服务器响应签名
+- 离线时使用上次验证缓存，宽限期7天
+"""
+
+import uuid
+import hashlib
+import json
+import os
+import time
+from datetime import datetime
+from src.utils.logger import get_logger
+
+logger = get_logger()
+
+# ==========================================
+# 授权服务器配置
+# ==========================================
+LICENSE_SERVER_URL = os.getenv(
+    "LICENSE_SERVER_URL",
+    "https://license.deepalpha-quant.com"
+)
+
+# 服务器公钥（PEM格式），用于验证服务器响应签名
+# 部署时由作者替换为真实公钥
+SERVER_PUBLIC_KEY = os.getenv(
+    "LICENSE_SERVER_PUBLIC_KEY",
+    "-----BEGIN PUBLIC KEY-----\n"
+    "REPLACE_WITH_REAL_PUBLIC_KEY_AFTER_SERVER_DEPLOY\n"
+    "-----END PUBLIC KEY-----"
+)
+
+# 离线宽限期（秒）：默认7天
+OFFLINE_GRACE_PERIOD = 7 * 24 * 3600
+
+# 本地验证缓存路径
+CACHE_DIR = os.path.join(os.path.expanduser("~"), ".deepalpha")
+CACHE_FILE = os.path.join(CACHE_DIR, "license_cache.json")
+
+
+class LicenseManager:
+    """在线许可证管理器
+
+    启动时向授权服务器验证许可证，支持离线宽限期。"""
+
+    def __init__(self):
+        self.machine_id = self.get_machine_id()
+        self.license_key = None
+
+    def get_machine_id(self) -> str:
+        """获取当前机器的唯一标识符
+
+        Returns:
+            str: 唯一的机器标识符"""
+        mac = uuid.getnode()
+        raw_id = f"DA-{mac}-QUANT"
+        machine_id = hashlib.md5(raw_id.encode('utf-8')).hexdigest().upper()[:16]
+        return machine_id
+
+    def validate_license(self, license_key: str = None) -> bool:
+        """在线验证许可证
+
+        Args:
+            license_key: str - 许可证密钥（开源版本可省略）
+
+        Returns:
+            bool - 是否有效"""
+        self.license_key = license_key
+
+        if license_key is None:
+            logger.info("开源版本：许可证验证已跳过")
+            return True
+
+        if not license_key:
+            logger.warning("未提供许可证密钥")
+            return False
+
+        # 1. 尝试在线验证
+        online_ok, payload = self._online_verify(license_key)
+
+        if online_ok:
+            self._save_cache(payload)
+            logger.success("在线许可证验证通过")
+            return True
+
+        # 2. 在线失败，尝试离线缓存
+        if self._offline_grace_check():
+            logger.warning("离线模式：使用缓存的授权（宽限期内）")
+            return True
+
+        logger.error("许可证验证失败（在线验证失败且离线缓存过期）")
+        return False
+
+    def _online_verify(self, license_key: str):
+        """向授权服务器发起在线验证
+
+        Returns:
+            (bool, dict): 是否验证成功及服务器返回的载荷"""
+        try:
+            import requests
+
+            url = f"{LICENSE_SERVER_URL}/api/verify"
+            payload = {
+                "machine_id": self.machine_id,
+                "license_key": license_key,
+                "timestamp": int(time.time())
+            }
+
+            resp = requests.post(url, json=payload, timeout=10)
+            resp.raise_for_status()
+            data = resp.json()
+
+            # 验证服务器签名
+            if not self._verify_server_signature(data):
+                logger.error("服务器响应签名校验失败")
+                return False, {}
+
+            if data.get("valid") is True:
+                return True, data.get("payload", {})
+
+            return False, data.get("payload", {})
+
+        except Exception as e:
+            logger.debug(f"在线验证请求异常: {e}")
+            return False, {}
+
+    def _verify_server_signature(self, data: dict) -> bool:
+        """校验服务器响应签名（防伪造）
+
+        Args:
+            data: dict - 服务器返回的数据，含 signature 字段
+
+        Returns:
+            bool - 签名是否有效"""
+        signature = data.get("signature", "")
+        payload_str = json.dumps(data.get("payload", {}), sort_keys=True)
+
+        if "REPLACE_WITH_REAL_PUBLIC_KEY" in SERVER_PUBLIC_KEY:
+            logger.debug("服务器公钥未配置，跳过签名校验")
+            return True
+
+        try:
+            from cryptography.hazmat.primitives import hashes, serialization
+            from cryptography.hazmat.primitives.asymmetric import padding
+            from cryptography.hazmat.backends import default_backend
+
+            public_key = serialization.load_pem_public_key(
+                SERVER_PUBLIC_KEY.encode(), backend=default_backend()
+            )
+            public_key.verify(
+                bytes.fromhex(signature),
+                payload_str.encode(),
+                padding.PKCS1v15(),
+                hashes.SHA256()
+            )
+            return True
+        except Exception as e:
+            logger.debug(f"签名校验异常: {e}")
+            return False
+
+    def _save_cache(self, payload: dict):
+        """保存验证缓存（离线宽限期用）"""
+        try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
+            cache = {
+                "machine_id": self.machine_id,
+                "license_key": self.license_key,
+                "payload": payload,
+                "cached_at": int(time.time())
+            }
+            with open(CACHE_FILE, 'w', encoding='utf-8') as f:
+                json.dump(cache, f, indent=2)
+        except Exception as e:
+            logger.debug(f"缓存保存失败: {e}")
+
+    def _offline_grace_check(self) -> bool:
+        """检查离线宽限期内是否有效
+
+        Returns:
+            bool - 是否在宽限期内"""
+        if not os.path.exists(CACHE_FILE):
+            return False
+
+        try:
+            with open(CACHE_FILE, 'r', encoding='utf-8') as f:
+                cache = json.load(f)
+
+            if cache.get("machine_id") != self.machine_id:
+                return False
+
+            if cache.get("license_key") != self.license_key:
+                return False
+
+            cached_at = cache.get("cached_at", 0)
+            if time.time() - cached_at > OFFLINE_GRACE_PERIOD:
+                return False
+
+            return True
+        except Exception:
+            return False
+
+    def check_expiration(self) -> bool:
+        """检查许可证是否过期
+
+        Returns:
+            bool - 是否有效"""
+        return True

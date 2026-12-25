@@ -1,0 +1,103 @@
+// ============================================================================
+// DeepAlpha-Quant: DolphinDB 初始化脚本
+// 包含：日线数据和高频数据的基本表结构
+
+// 包含：日线数据 (MONTH + HASH 5) 与 高频数据 (VALUE + HASH 50)
+// 优化重点：解决小文件碎片问题，针对不同频段的数据采用不同的分区粒度
+// 针对日线数据 (quotes)：将时间维度的时间分区由 VALUE（按日）升级为 MONTH（按月）。A 股一个月的日线数据量约为 10 万行（约 10MB-20MB），这是一个非常健康的分区粒度。第二维度保留 HASH（将 5000 只股票 Hash 成 5 个桶），既兼顾了并发写入，又完美平衡了查询性能。
+// 针对高频数据 (ticks 预留)：对于未来可能接入的 Level-2 逐笔或 Tick 数据（每天每只股票几万条），每天的数据量巨大，此时才应该使用 VALUE（按日）+ HASH（按代码，桶数 50）的方案。
+// ==========================================
+
+login("admin", "123456")
+
+// ============================================================================
+// 模块一：日线行情数据库 (Daily Quotes)
+// 架构：COMPO -> Level 1: MONTH (按月) + Level 2: HASH (按标的, 5桶)
+// ============================================================================
+dbName = "dfs://DeepAlpha"
+
+if(existsDatabase(dbName)){
+    print("⚠️ [Quotes] Database " + dbName + " already exists. Dropping and recreating...")
+    dropDatabase(dbName)
+}
+
+// A股单日全市场日线仅 5000 行，按月分区更符合底层引擎最佳实践
+// 生成按月递增的分区方案
+monthRange = 2010.01M..2030.12M
+dbDate = database("", RANGE, monthRange)
+//空间维度：采用 HASH 分区。将所有股票分配到 5 个桶中。
+dbSym = database("", HASH, [SYMBOL, 5]) 
+//组合时间与空间维度 
+db = database(dbName, COMPO, [dbDate, dbSym])
+print("✅ [Quotes] Database " + dbName + " created successfully with MONTH + HASH(5) scheme.")
+
+//创建日线行情表 (Daily Quotes)
+tableName = "quotes"
+schemaTable = table(
+    1:0, 
+    ["Date", "Symbol", "Open", "High", "Low", "Close", "Volume", "Amount", "AdjFactor"], 
+    [DATE, SYMBOL, DOUBLE, DOUBLE, DOUBLE, DOUBLE, LONG, DOUBLE, DOUBLE]
+)
+
+if(existsTable(dbName, tableName)){
+    print("✅ [Quotes] Table " + tableName + " already exists. Skip creation.")
+}
+else{
+    db = database(dbName)
+    // 根据复合分区规则创建表：Date 列对应 RANGE，Symbol 列对应 HASH
+    pt = db.createPartitionedTable(schemaTable, tableName, ["Date", "Symbol"])
+    print("✅ [Quotes] Table " + tableName + " created successfully.")
+}
+
+
+// ============================================================================
+// 模块二：工业级高频 Tick 行情数据库
+// 架构：COMPO -> Level 1: VALUE (按日) + Level 2: HASH (按标的, 50桶)
+// ============================================================================
+tickDbName = "dfs://DeepAlpha_Tick_DB"
+tickTbName = "tick_data"
+
+if(existsDatabase(tickDbName)){
+    print("⚠️ [Tick] Database " + tickDbName + " already exists. Dropping and recreating...")
+    dropDatabase(tickDbName)
+}
+
+// 第一层：时间维度 -> VALUE (按日分区)，每天的数据物理隔离
+dbTickDate = database("", VALUE, 2020.01.01..2030.12.31)
+
+// 第二层：空间维度 -> HASH (按代码，桶数增至 50，保障高并发极速点查)
+dbTickSymbol = database("", HASH, [SYMBOL, 50])
+
+// 合并为 COMPO 复合数据库
+tickDB = database(tickDbName, COMPO, [dbTickDate, dbTickSymbol])
+print("✅ [Tick] 成功创建 COMPO 组合分区数据库 (VALUE 1天 + HASH 50桶): " + tickDbName)
+
+tickSchema = table(
+    1:0, 
+    [
+        "date", "symbol", "time", "last_price", "volume", "turnover", 
+        "ask_p1", "ask_p2", "ask_p3", "ask_p4", "ask_p5", 
+        "bid_p1", "bid_p2", "bid_p3", "bid_p4", "bid_p5", 
+        "ask_v1", "ask_v2", "ask_v3", "ask_v4", "ask_v5", 
+        "bid_v1", "bid_v2", "bid_v3", "bid_v4", "bid_v5"
+    ],
+    [
+        DATE, SYMBOL, TIME, DOUBLE, LONG, DOUBLE, 
+        DOUBLE, DOUBLE, DOUBLE, DOUBLE, DOUBLE, 
+        DOUBLE, DOUBLE, DOUBLE, DOUBLE, DOUBLE, 
+        LONG, LONG, LONG, LONG, LONG, 
+        LONG, LONG, LONG, LONG, LONG
+    ]
+)
+
+if(existsTable(tickDbName, tickTbName)){
+    print("✅ [Tick] Table " + tickTbName + " already exists. Skip creation.")
+}
+else{
+    tickDB = database(tickDbName)
+    tickDB.createPartitionedTable(tickSchema, tickTbName, ["date", "symbol"])
+    print("✅ [Tick] 高频 Tick 物理表创建完毕，支持多线程并发读写！")
+}
+
+// 结构验证 (此时应该输出 0，因为是空表)
+select count(*) from loadTable(dbName, tableName)

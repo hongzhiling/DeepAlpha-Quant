@@ -1,0 +1,47 @@
+# ==========================================
+# 实盘交易配置文件
+# ==========================================
+
+# 策略配置
+strategy: "MACD_Live"
+initial_cash: 1000000
+symbols:
+  - "600519"
+  - "002594"
+  - "300750"
+
+# 交易时段
+trading_hours:
+  morning:
+    start: "09:30"
+    end: "11:30"
+  afternoon:
+    start: "13:00"
+    end: "15:00"
+
+# 网关配置
+gateway:
+  type: "qmt"
+  account_id: "YOUR_ACCOUNT_ID"
+  api_url: "tcp://127.0.0.1:10001"
+
+# 风控配置
+risk_control:
+  max_position_percent: 0.1
+  max_drawdown: 0.15
+  daily_max_trades: 50
+  daily_max_loss: 50000
+  blacklist:
+    - "600000"
+    - "000001"
+
+# 监控配置
+monitoring:
+  enable_dingding: true
+  dingding_webhook: "https://oapi.dingtalk.com/robot/send?access_token=xxx"
+  alert_interval: 60
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/live_trading.log"

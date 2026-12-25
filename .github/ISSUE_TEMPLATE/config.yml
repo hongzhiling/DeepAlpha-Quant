@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 使用文档
+    url: https://github.com/hongzhiling/DeepAlpha-Quant/blob/main/docs/usage.md
+    about: 查看使用指南和API文档
+  - name: 📚 配套书籍
+    url: https://github.com/hongzhiling/DeepAlpha-Quant#-配套书籍
+    about: 查看《全栈AI量化交易实战》配套书籍信息

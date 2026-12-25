@@ -1,0 +1,7 @@
+{
+    "makefile.configureOnOpen": true,
+    "workbench.editor.enablePreview": true,
+    "workbench.editor.enablePreviewFromQuickOpen": false,
+    "workbench.editor.showTabs": "multiple",
+    "workbench.editor.tabSizing": "shrink"
+}
