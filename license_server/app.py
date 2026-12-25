@@ -1,0 +1,264 @@
+"""DeepAlpha-Quant Pro License Server"""
+
+import os
+import json
+import time
+import sqlite3
+import secrets
+import string
+from contextlib import contextmanager
+from datetime import datetime, timedelta
+
+from fastapi import FastAPI, Header, HTTPException, Depends
+from pydantic import BaseModel
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.hazmat.backends import default_backend
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "licenses.db")
+PRIVATE_KEY_PATH = os.path.join(BASE_DIR, "server_private_key.pem")
+PUBLIC_KEY_PATH = os.path.join(BASE_DIR, "server_public_key.pem")
+
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "change-me-in-production")
+
+app = FastAPI(title="DeepAlpha-Quant Pro License Server")
+
+
+def ensure_keypair():
+    if os.path.exists(PRIVATE_KEY_PATH):
+        with open(PRIVATE_KEY_PATH, "rb") as f:
+            private_key = serialization.load_pem_private_key(
+                f.read(), password=None, backend=default_backend()
+            )
+        return private_key
+
+    private_key = rsa.generate_private_key(
+        public_exponent=65537, key_size=2048, backend=default_backend()
+    )
+    priv_pem = private_key.private_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption(),
+    )
+    with open(PRIVATE_KEY_PATH, "wb") as f:
+        f.write(priv_pem)
+
+    pub_pem = private_key.public_key().public_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PublicFormat.SubjectPublicKeyInfo,
+    )
+    with open(PUBLIC_KEY_PATH, "wb") as f:
+        f.write(pub_pem)
+
+    print(f"[license-server] Generated new keypair: {PRIVATE_KEY_PATH}")
+    print(f"[license-server] Distribute public key to clients: {PUBLIC_KEY_PATH}")
+    return private_key
+
+
+PRIVATE_KEY = ensure_keypair()
+
+
+@contextmanager
+def get_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def init_db():
+    with get_db() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS licenses (
+                license_key TEXT PRIMARY KEY,
+                customer_name TEXT NOT NULL,
+                machine_id TEXT DEFAULT '',
+                issued_at INTEGER NOT NULL,
+                expires_at INTEGER NOT NULL,
+                is_active INTEGER DEFAULT 1,
+                notes TEXT DEFAULT ''
+            )
+        """
+        )
+
+
+init_db()
+
+
+def sign_payload(payload: dict) -> str:
+    payload_str = json.dumps(payload, sort_keys=True)
+    signature = PRIVATE_KEY.sign(
+        payload_str.encode(),
+        padding.PKCS1v15(),
+        hashes.SHA256(),
+    )
+    return signature.hex()
+
+
+def generate_license_key() -> str:
+    alphabet = string.ascii_uppercase + string.digits
+    groups = ["".join(secrets.choice(alphabet) for _ in range(4)) for _ in range(3)]
+    return "DA-PRO-" + "-".join(groups)
+
+
+class VerifyRequest(BaseModel):
+    machine_id: str
+    license_key: str
+    timestamp: int
+
+
+class IssueRequest(BaseModel):
+    customer_name: str
+    duration_days: int = 365
+    count: int = 1
+    notes: str = ""
+
+
+class RevokeRequest(BaseModel):
+    license_key: str
+
+
+class UnbindRequest(BaseModel):
+    license_key: str
+
+
+def require_admin(authorization: str = Header(None)):
+    if authorization != f"Bearer {ADMIN_TOKEN}":
+        raise HTTPException(status_code=403, detail="invalid admin token")
+    return True
+
+
+@app.post("/api/verify")
+def verify(req: VerifyRequest):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT * FROM licenses WHERE license_key = ?", (req.license_key,)
+        ).fetchone()
+
+        if row is None:
+            payload = {
+                "valid": False,
+                "reason": "license not found",
+                "license_key": req.license_key,
+            }
+            return {"valid": False, "payload": payload, "signature": sign_payload(payload)}
+
+        if not row["is_active"]:
+            payload = {
+                "valid": False,
+                "reason": "license revoked",
+                "license_key": req.license_key,
+            }
+            return {"valid": False, "payload": payload, "signature": sign_payload(payload)}
+
+        now = int(time.time())
+        if row["expires_at"] < now:
+            payload = {
+                "valid": False,
+                "reason": "license expired",
+                "license_key": req.license_key,
+                "expires_at": row["expires_at"],
+            }
+            return {"valid": False, "payload": payload, "signature": sign_payload(payload)}
+
+        bound_machine = row["machine_id"] or ""
+        if not bound_machine:
+            conn.execute(
+                "UPDATE licenses SET machine_id = ? WHERE license_key = ?",
+                (req.machine_id, req.license_key),
+            )
+            bound_machine = req.machine_id
+        elif bound_machine != req.machine_id:
+            payload = {
+                "valid": False,
+                "reason": "machine mismatch",
+                "license_key": req.license_key,
+                "expected_machine": bound_machine,
+            }
+            return {"valid": False, "payload": payload, "signature": sign_payload(payload)}
+
+        payload = {
+            "valid": True,
+            "license_key": req.license_key,
+            "machine_id": bound_machine,
+            "customer": row["customer_name"],
+            "issued_at": row["issued_at"],
+            "expires_at": row["expires_at"],
+        }
+        return {"valid": True, "payload": payload, "signature": sign_payload(payload)}
+
+
+@app.post("/api/admin/issue", dependencies=[Depends(require_admin)])
+def issue(req: IssueRequest):
+    issued = []
+    now = int(time.time())
+    expires = now + req.duration_days * 24 * 3600
+    with get_db() as conn:
+        for _ in range(req.count):
+            key = generate_license_key()
+            conn.execute(
+                """
+                INSERT INTO licenses
+                    (license_key, customer_name, machine_id, issued_at, expires_at, is_active, notes)
+                VALUES (?, ?, '', ?, ?, 1, ?)
+            """,
+                (key, req.customer_name, now, expires, req.notes),
+            )
+            issued.append(
+                {
+                    "license_key": key,
+                    "customer_name": req.customer_name,
+                    "expires_at": expires,
+                    "expires_at_human": datetime.fromtimestamp(expires).isoformat(),
+                }
+            )
+    return {"issued": issued, "count": len(issued)}
+
+
+@app.post("/api/admin/revoke", dependencies=[Depends(require_admin)])
+def revoke(req: RevokeRequest):
+    with get_db() as conn:
+        cur = conn.execute(
+            "UPDATE licenses SET is_active = 0 WHERE license_key = ?",
+            (req.license_key,),
+        )
+        if cur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="license not found")
+    return {"revoked": req.license_key}
+
+
+@app.post("/api/admin/unbind", dependencies=[Depends(require_admin)])
+def unbind(req: UnbindRequest):
+    with get_db() as conn:
+        cur = conn.execute(
+            "UPDATE licenses SET machine_id = '' WHERE license_key = ?",
+            (req.license_key,),
+        )
+        if cur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="license not found")
+    return {"unbound": req.license_key}
+
+
+@app.get("/api/admin/licenses", dependencies=[Depends(require_admin)])
+def list_licenses():
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT * FROM licenses ORDER BY issued_at DESC"
+        ).fetchall()
+    return {"licenses": [dict(r) for r in rows]}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "time": int(time.time())}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)

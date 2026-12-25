@@ -1,0 +1,5 @@
+*.pem
+*.db
+__pycache__/
+*.log
+.env
