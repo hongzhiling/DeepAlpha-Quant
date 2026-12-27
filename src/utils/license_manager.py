@@ -51,6 +51,9 @@ SERVER_PUBLIC_KEY = os.getenv(
 # 离线宽限期（秒）：默认7天
 OFFLINE_GRACE_PERIOD = 7 * 24 * 3600
 
+# 用户支持联系方式
+SUPPORT_EMAIL = "19767518@qq.com"
+
 # 本地验证缓存路径
 CACHE_DIR = os.path.join(os.path.expanduser("~"), ".deepalpha")
 CACHE_FILE = os.path.join(CACHE_DIR, "license_cache.json")
@@ -91,6 +94,7 @@ class LicenseManager:
 
         if not license_key:
             logger.warning("未提供许可证密钥")
+            logger.warning(f"如需获取授权，请联系：{SUPPORT_EMAIL}")
             return False
 
         # 1. 尝试在线验证
@@ -101,13 +105,37 @@ class LicenseManager:
             logger.success("在线许可证验证通过")
             return True
 
+        # 解析服务器返回的失败原因，给出针对性提示
+        reason = payload.get("reason", "") if payload else ""
+        self._log_fail_reason(reason, payload)
+
         # 2. 在线失败，尝试离线缓存
         if self._offline_grace_check():
             logger.warning("离线模式：使用缓存的授权（宽限期内）")
             return True
 
         logger.error("许可证验证失败（在线验证失败且离线缓存过期）")
+        logger.error(f"如需帮助，请联系：{SUPPORT_EMAIL}")
         return False
+
+    def _log_fail_reason(self, reason: str, payload: dict):
+        """根据服务器返回的失败原因，打印用户可读的提示"""
+        if reason == "license not found":
+            logger.error("许可证密钥无效：未找到该密钥")
+            logger.error(f"请核对输入的密钥，或联系：{SUPPORT_EMAIL}")
+        elif reason == "license revoked":
+            logger.error("许可证已被吊销")
+            logger.error(f"如需恢复，请联系：{SUPPORT_EMAIL}")
+        elif reason == "license expired":
+            logger.error("许可证已过期")
+            logger.error(f"如需续费，请联系：{SUPPORT_EMAIL}")
+        elif reason == "machine mismatch":
+            expected = payload.get("expected_machine", "")
+            logger.error("许可证绑定的机器与当前机器不一致")
+            logger.error(f"本机机器标识：{self.machine_id}，授权绑定：{expected}")
+            logger.error(f"换机器/重装系统后需要解绑，请联系：{SUPPORT_EMAIL}")
+        else:
+            logger.debug(f"在线验证未通过：{reason}")
 
     def _online_verify(self, license_key: str):
         """向授权服务器发起在线验证
@@ -130,7 +158,8 @@ class LicenseManager:
 
             # 验证服务器签名
             if not self._verify_server_signature(data):
-                logger.error("服务器响应签名校验失败")
+                logger.error("服务器响应签名校验失败（可能遭受中间人攻击或客户端版本过旧）")
+                logger.error(f"如需帮助，请联系：{SUPPORT_EMAIL}")
                 return False, {}
 
             if data.get("valid") is True:
