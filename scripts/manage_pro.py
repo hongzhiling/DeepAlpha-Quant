@@ -52,7 +52,7 @@ def run_command(cmd):
         logger.info(f"⚙️ 执行系统指令: {cmd}")
         subprocess.check_call(cmd, shell=True)
     except subprocess.CalledProcessError:
-        logger.error(f"❌ 命令执行失败: {cmd}")
+        logger.error(f"[失败] 命令执行失败: {cmd}")
     except KeyboardInterrupt:
         logger.warning("用户中断")
 
@@ -149,7 +149,7 @@ def action_backtest(start_date="2023.01.01", end_date="2023.12.31"):
         if df is None or df.empty:
             raise ValueError("DolphinDB 返回数据为空，数据库中可能还没有这段时间的数据。")
             
-        logger.success(f"✅ 成功从数据库加载 {len(df)} 条真实行情数据！")
+        logger.success(f"[成功] 成功从数据库加载 {len(df)} 条真实行情数据！")
         
         # 格式化数据，适应回测引擎要求的 MultiIndex (date, symbol)
         # 将列名统一转为小写以兼容引擎，或直接重命名
@@ -161,8 +161,8 @@ def action_backtest(start_date="2023.01.01", end_date="2023.12.31"):
         target_symbols = df['symbol'].unique().tolist()
         
     except Exception as e:
-        logger.error(f"❌ 从 DolphinDB 读取数据失败: {e}")
-        logger.warning("⚠️ 自动降级：启用 [合成仿真数据] 以保证回测流程跑通...")
+        logger.error(f"[失败] 从 DolphinDB 读取数据失败: {e}")
+        logger.warning("[警告] 自动降级：启用 [合成仿真数据] 以保证回测流程跑通...")
         
         from src.data_ingestion.synthetic import SyntheticDataFactory
         df_synth = SyntheticDataFactory.generate_random_walk(days=500)
@@ -288,11 +288,11 @@ def job_fetch_daily_data():
         df = loader.fetch_daily_bar(today_str)
         if not df.empty:
             loader.save_to_ddb(df)
-            logger.success(f"✅ [定时任务完成] {today_str} 数据入库成功。")
+            logger.success(f"[成功] [定时任务完成] {today_str} 数据入库成功。")
         else:
-            logger.warning(f"⚠️ [定时任务] {today_str} 无数据 (可能为周末或节假日)。")
+            logger.warning(f"[警告] [定时任务] {today_str} 无数据 (可能为周末或节假日)。")
     except Exception as e:
-        logger.error(f"❌ [定时任务失败] 数据拉取异常: {e}")
+        logger.error(f"[失败] [定时任务失败] 数据拉取异常: {e}")
 
 def job_recover_dlq():
     # 夜间任务：尝试恢复死信队列中的脏数据
@@ -402,7 +402,7 @@ def main():
         if ok:
             print()
             print("=" * 60)
-            print("  ✅ 授权验证通过！Pro 版功能已解锁")
+            print("  [成功] 授权验证通过！Pro 版功能已解锁")
             print("=" * 60)
             print()
             print("  接下来你可以：")
@@ -413,20 +413,20 @@ def main():
         else:
             print()
             print("=" * 60)
-            print("  ❌ 授权验证失败")
+            print("  [失败] 授权验证失败")
             print("=" * 60)
             print()
             print("  可能的原因（挨个排查）：")
-            print("  ─────────────────────────────────────")
-            print("  1️⃣  授权码打错了——检查有没有多空格、少字符")
+            print("  -------------------------------------")
+            print("  第1种  授权码打错了——检查有没有多空格、少字符")
             print("      正确格式：DA-PRO-5GJN-RQ34-DI88")
             print("      （全大写、短横线连接，别用中文引号）")
             print()
-            print("  2️⃣  网络不通——检查能不能上网")
+            print("  第2种  网络不通——检查能不能上网")
             print()
-            print("  3️⃣  授权码已过期/被注销")
+            print("  第3种  授权码已过期/被注销")
             print()
-            print("  📮 还搞不定？发邮件到 19767518@qq.com")
+            print("  [邮箱] 还搞不定？发邮件到 19767518@qq.com")
             print("     邮件主题写：授权验证失败")
             print("=" * 60)
         return
@@ -438,7 +438,7 @@ def main():
     if saved_key is None and args.command not in ("init", "doctor"):
         print()
         print("=" * 60)
-        print("  ⚠️  Pro 版功能还没解锁")
+        print("  [警告]  Pro 版功能还没解锁")
         print("=" * 60)
         print()
         print("  你现在还没输入过授权码，先按下面步骤走：")
