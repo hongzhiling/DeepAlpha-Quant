@@ -406,6 +406,16 @@ def main():
             logger.error("授权验证失败，请检查 key 或联系 19767518@qq.com")
         return
 
+    # Pro版命令授权门：非基础命令必须先完成 verify
+    from src.utils.license_manager import LicenseManager
+    lm = LicenseManager()
+    saved_key = lm.load_license_key()
+    if saved_key is None and args.command not in ("init", "doctor"):
+        logger.error("Pro 版功能未解锁：未检测到授权密钥")
+        logger.info("请先运行：python manage_pro.py verify --key DA-PRO-XXXX-XXXX-XXXX")
+        logger.info("如需申请授权，请联系：19767518@qq.com")
+        return
+
     # 路由表 初始化运行环境与目录结构
     if args.command == "init":
         run_command(f"{py} tools/init_environment.py")

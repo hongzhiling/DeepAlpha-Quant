@@ -30,6 +30,7 @@ PROTECTED_EXACT = {
     "src/backtest/engine.py",
     "src/strategy/base.py",
     "scripts/run_full_live_hft.py",
+    "scripts/run_live_hft.py",
     "scripts/sync_pro.py",
 }
 
