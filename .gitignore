@@ -1,3 +1,6 @@
+src/utils/license_manager.py
+tools/generate_license.py
+
 # Cache directories
 __pycache__/
 .pytest_cache/
@@ -7,8 +10,8 @@ data/neo4j/
 data/milvus/
 
 # Log files
-debug.log
 *.log
+debug.log
 
 # License server production files (never commit!)
 license_server_backup/
