@@ -9,3 +9,8 @@ data/milvus/
 # Log files
 debug.log
 *.log
+
+# License server production files (never commit!)
+license_server_backup/
+*.pem
+licenses.db
