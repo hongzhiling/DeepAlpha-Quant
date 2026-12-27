@@ -31,6 +31,14 @@ class BaseStrategy:
         for sym in symbols:
             self.position[sym] = 0
 
+        # Pro版授权验证（钥匙模式）：策略实例化时强制验签
+        # 开源版无 license_manager 模块，import 失败自动跳过
+        try:
+            from src.utils.license_manager import LicenseManager
+            LicenseManager().require_access()
+        except ImportError:
+            pass
+
     def activate(self):
         """激活策略"""
         self.active = True

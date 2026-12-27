@@ -26,12 +26,20 @@ class BacktestEngine:
         # 如果没有提供配置，创建默认配置
         if config is None:
             from src.backtest.config import BacktestConfig
-            config = BacktestConfig()
+            config = BacktestConfig
         
         self.config = config
         self.account = Account(config.initial_capital)
         self.broker = Broker(config.commission_rate, config.slippage)
         self.strategy = None
+
+        # Pro版授权验证（钥匙模式）：核心模块启动时强制验签
+        # 开源版无 license_manager 模块，import 失败自动跳过
+        try:
+            from src.utils.license_manager import LicenseManager
+            LicenseManager().require_access()
+        except ImportError:
+            pass
 
     def set_strategy(self, strategy):
         """设置策略"""

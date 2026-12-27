@@ -252,3 +252,56 @@ class LicenseManager:
         Returns:
             bool - 是否有效"""
         return True
+
+    def require_access(self):
+        """核心模块启动时强制调用：必须有有效授权才能运行
+
+        与 validate_license() 的区别：
+        - validate_license() 是"门"——可被注释绕过
+        - require_access() 是"钥匙"——核心模块自己调用，没授权直接抛错
+
+        Raises:
+            RuntimeError: 授权无效时抛出，阻止核心功能运行"""
+        if not os.path.exists(CACHE_FILE):
+            raise RuntimeError(
+                "Pro版授权未激活。\n"
+                f"请输入license_key运行验证，获取授权请联系：{SUPPORT_EMAIL}"
+            )
+
+        try:
+            with open(CACHE_FILE, 'r', encoding='utf-8') as f:
+                cache = json.load(f)
+        except Exception:
+            raise RuntimeError(
+                "授权缓存损坏。请重新运行验证。\n"
+                f"如需帮助请联系：{SUPPORT_EMAIL}"
+            )
+
+        if cache.get("machine_id") != self.machine_id:
+            raise RuntimeError(
+                "授权与当前机器不匹配。\n"
+                f"换机器后需要重新验证，联系：{SUPPORT_EMAIL}"
+            )
+
+        cached_at = cache.get("cached_at", 0)
+        if time.time() - cached_at > OFFLINE_GRACE_PERIOD:
+            raise RuntimeError(
+                "授权已过期（离线宽限期7天已过）。\n"
+                f"请联网重新验证，或联系：{SUPPORT_EMAIL}"
+            )
+
+        payload = cache.get("payload", {})
+        customer = payload.get("customer_name", "未知客户")
+        expires_at = payload.get("expires_at", 0)
+
+        try:
+            expires_ts = int(expires_at)
+            if time.time() > expires_ts:
+                raise RuntimeError(
+                    f"授权已过期（{datetime.fromtimestamp(expires_ts).strftime('%Y-%m-%d')}）。\n"
+                    f"如需续费请联系：{SUPPORT_EMAIL}"
+                )
+        except (ValueError, TypeError, OSError):
+            pass
+
+        logger.info(f"授权验证通过 [{customer}]")
