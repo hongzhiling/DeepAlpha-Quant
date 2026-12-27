@@ -57,6 +57,7 @@ SUPPORT_EMAIL = "19767518@qq.com"
 # 本地验证缓存路径
 CACHE_DIR = os.path.join(os.path.expanduser("~"), ".deepalpha")
 CACHE_FILE = os.path.join(CACHE_DIR, "license_cache.json")
+LICENSE_KEY_FILE = os.path.join(CACHE_DIR, "license_key.txt")
 
 
 class LicenseManager:
@@ -78,6 +79,32 @@ class LicenseManager:
         machine_id = hashlib.md5(raw_id.encode('utf-8')).hexdigest().upper()[:16]
         return machine_id
 
+    def save_license_key(self, license_key: str):
+        """保存 license_key 到本地文件，后续命令自动读取
+
+        Args:
+            license_key: str - 用户申请到的许可证密钥"""
+        try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
+            with open(LICENSE_KEY_FILE, 'w', encoding='utf-8') as f:
+                f.write(license_key.strip())
+            logger.info(f"许可证密钥已保存到：{LICENSE_KEY_FILE}")
+        except Exception as e:
+            logger.error(f"保存许可证密钥失败：{e}")
+
+    def load_license_key(self) -> str:
+        """从本地文件读取已保存的 license_key
+
+        Returns:
+            str - license_key，未保存过返回 None"""
+        if not os.path.exists(LICENSE_KEY_FILE):
+            return None
+        try:
+            with open(LICENSE_KEY_FILE, 'r', encoding='utf-8') as f:
+                return f.read().strip() or None
+        except Exception:
+            return None
+
     def validate_license(self, license_key: str = None) -> bool:
         """在线验证许可证
 
@@ -86,10 +113,14 @@ class LicenseManager:
 
         Returns:
             bool - 是否有效"""
+        if license_key is None:
+            license_key = self.load_license_key()
+
         self.license_key = license_key
 
         if license_key is None:
             logger.info("开源版本：许可证验证已跳过")
+            logger.info(f"如需 Pro 版授权，请联系：{SUPPORT_EMAIL}")
             return True
 
         if not license_key:

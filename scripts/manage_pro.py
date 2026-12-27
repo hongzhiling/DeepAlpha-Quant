@@ -348,6 +348,10 @@ def main():
     # 基础指令
     subparsers.add_parser("init", help="初始化环境 (目录、权重、数据库)")
     subparsers.add_parser("doctor", help="系统自检 (端口、依赖库)")
+
+    # Pro版授权验证
+    verify_p = subparsers.add_parser("verify", help="验证 Pro 版授权（输入 license_key）")
+    verify_p.add_argument("--key", required=True, help="Pro 版许可证密钥（如 DA-PRO-XXXX-XXXX-XXXX）")
     
     run_p = subparsers.add_parser("run", help="启动交易主引擎")
     run_p.add_argument("--mode", default="PAPER", choices=["PAPER", "REAL"], help="运行模式")
@@ -388,6 +392,19 @@ def main():
 
     args = parser.parse_args()
     py = sys.executable
+
+    # Pro版授权验证（用户输入 license_key）
+    if args.command == "verify":
+        from src.utils.license_manager import LicenseManager
+        lm = LicenseManager()
+        lm.save_license_key(args.key)
+        ok = lm.validate_license(args.key)
+        if ok:
+            logger.success("授权验证通过，Pro 版功能已解锁！")
+            logger.info("现在可以运行 backtest / run / mine 等命令了")
+        else:
+            logger.error("授权验证失败，请检查 key 或联系 19767518@qq.com")
+        return
 
     # 路由表 初始化运行环境与目录结构
     if args.command == "init":
