@@ -372,10 +372,12 @@ def analytics_activity():
         h = datetime.fromtimestamp(r["timestamp"]).hour
         hour_dist[h] += 1
     active_hours = sum(1 for c in hour_dist.values() if c > 0)
+    night_count = sum(hour_dist[h] for h in range(0, 6))
     return {
         "hour_distribution": {str(h): hour_dist[h] for h in range(24)},
         "active_hours": active_hours,
-        "is_7x24": active_hours >= 20,
+        "night_hours_count": night_count,
+        "is_7x24": night_count >= 2,
         "total_verified": sum(hour_dist.values()),
     }
 
@@ -394,10 +396,16 @@ def analytics_frequency():
             """,
             (since,),
         ).fetchall()
+    SUSPICIOUS_THRESHOLD = 3
     return {
         "window_hours": 24,
+        "suspicious_threshold": SUSPICIOUS_THRESHOLD,
         "high_frequency": [
-            {"license_key": r["license_key"], "verify_count_24h": r["cnt"]}
+            {
+                "license_key": r["license_key"],
+                "verify_count_24h": r["cnt"],
+                "is_suspicious": r["cnt"] > SUSPICIOUS_THRESHOLD,
+            }
             for r in rows
         ],
     }
