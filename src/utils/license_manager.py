@@ -68,6 +68,14 @@ class LicenseManager:
     def __init__(self):
         self.machine_id = self.get_machine_id()
         self.license_key = None
+        self.mode = "backtest"
+
+    def set_mode(self, mode: str):
+        """设置运行模式（backtest/live），上报给服务器用于商用取证
+
+        Args:
+            mode: str - "backtest" 回测 或 "live" 实盘"""
+        self.mode = mode
 
     def get_machine_id(self) -> str:
         """获取当前机器的唯一标识符
@@ -180,7 +188,8 @@ class LicenseManager:
             payload = {
                 "machine_id": self.machine_id,
                 "license_key": license_key,
-                "timestamp": int(time.time())
+                "timestamp": int(time.time()),
+                "mode": self.mode
             }
 
             resp = requests.post(url, json=payload, timeout=10)
