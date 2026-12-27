@@ -338,6 +338,9 @@ class LicenseManager:
             bool - 是否有效"""
         return True
 
+    # 心跳间隔（秒）：距上次在线验证超过此时长则强制联网上报
+    HEARTBEAT_INTERVAL = 24 * 3600
+
     def require_access(self):
         """核心模块启动时强制调用：必须有有效授权才能运行
 
@@ -397,6 +400,19 @@ class LicenseManager:
                 )
         except (ValueError, TypeError, OSError):
             pass
+
+        # 心跳联网：距上次在线验证超过24小时，则静默上报真实 mode + IP
+        # 联网失败不阻塞运行（宽限期内仍可离线使用）
+        if time.time() - cached_at > self.HEARTBEAT_INTERVAL:
+            saved_key = cache.get("license_key")
+            if saved_key:
+                self.license_key = saved_key
+                online_ok, new_payload, new_signature = self._online_verify(saved_key)
+                if online_ok:
+                    self._save_cache(new_payload, new_signature)
+                    logger.info("心跳联网成功，已上报运行状态")
+                else:
+                    logger.debug("心跳联网未通过，继续使用本地缓存")
 
         logger.info(f"授权验证通过 [{customer}]")
 
