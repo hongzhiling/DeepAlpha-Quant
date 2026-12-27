@@ -32,6 +32,10 @@ from src.microstructure.orderbook import OrderBook
 
 logger = get_logger()
 
+# Pro版授权检查：防止绕过 manage_pro.py 直接运行此脚本
+from src.utils.license_manager import LicenseManager
+LicenseManager().require_access()
+
 
 class FastRiskManager:
     """集成通知系统的硬风控网关"""

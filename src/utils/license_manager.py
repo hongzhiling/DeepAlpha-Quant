@@ -129,10 +129,10 @@ class LicenseManager:
             return False
 
         # 1. 尝试在线验证
-        online_ok, payload = self._online_verify(license_key)
+        online_ok, payload, signature = self._online_verify(license_key)
 
         if online_ok:
-            self._save_cache(payload)
+            self._save_cache(payload, signature)
             logger.success("在线许可证验证通过")
             return True
 
@@ -172,7 +172,7 @@ class LicenseManager:
         """向授权服务器发起在线验证
 
         Returns:
-            (bool, dict): 是否验证成功及服务器返回的载荷"""
+            (bool, dict, str): 是否验证成功、服务器载荷、服务器签名"""
         try:
             import requests
 
@@ -191,16 +191,17 @@ class LicenseManager:
             if not self._verify_server_signature(data):
                 logger.error("服务器响应签名校验失败（可能遭受中间人攻击或客户端版本过旧）")
                 logger.error(f"如需帮助，请联系：{SUPPORT_EMAIL}")
-                return False, {}
+                return False, {}, ""
 
+            signature = data.get("signature", "")
             if data.get("valid") is True:
-                return True, data.get("payload", {})
+                return True, data.get("payload", {}), signature
 
-            return False, data.get("payload", {})
+            return False, data.get("payload", {}), signature
 
         except Exception as e:
             logger.debug(f"在线验证请求异常: {e}")
-            return False, {}
+            return False, {}, ""
 
     def _verify_server_signature(self, data: dict) -> bool:
         """校验服务器响应签名（防伪造）
@@ -236,20 +237,59 @@ class LicenseManager:
             logger.debug(f"签名校验异常: {e}")
             return False
 
-    def _save_cache(self, payload: dict):
-        """保存验证缓存（离线宽限期用）"""
+    def _save_cache(self, payload: dict, signature: str = ""):
+        """保存验证缓存（离线宽限期用），同时保存服务器签名防伪造"""
         try:
             os.makedirs(CACHE_DIR, exist_ok=True)
             cache = {
                 "machine_id": self.machine_id,
                 "license_key": self.license_key,
                 "payload": payload,
+                "signature": signature,
                 "cached_at": int(time.time())
             }
             with open(CACHE_FILE, 'w', encoding='utf-8') as f:
                 json.dump(cache, f, indent=2)
         except Exception as e:
             logger.debug(f"缓存保存失败: {e}")
+
+    def _verify_cached_signature(self, payload: dict, signature: str) -> bool:
+        """校验缓存文件中的签名（防用户伪造缓存文件）
+
+        必须用服务器公钥重新验签 payload，确保缓存内容是服务器签发的，
+        而非用户手工编造的。
+
+        Args:
+            payload: dict - 缓存中的 payload
+            signature: str - 缓存中保存的服务器签名
+
+        Returns:
+            bool - 签名是否有效"""
+        if not signature:
+            return False
+
+        if "REPLACE_WITH_REAL_PUBLIC_KEY" in SERVER_PUBLIC_KEY:
+            logger.debug("服务器公钥未配置，跳过缓存验签")
+            return True
+
+        try:
+            from cryptography.hazmat.primitives import hashes, serialization
+            from cryptography.hazmat.primitives.asymmetric import padding
+            from cryptography.hazmat.backends import default_backend
+
+            payload_str = json.dumps(payload, sort_keys=True)
+            public_key = serialization.load_pem_public_key(
+                SERVER_PUBLIC_KEY.encode(), backend=default_backend()
+            )
+            public_key.verify(
+                bytes.fromhex(signature),
+                payload_str.encode(),
+                padding.PKCS1v15(),
+                hashes.SHA256()
+            )
+            return True
+        except Exception:
+            return False
 
     def _offline_grace_check(self) -> bool:
         """检查离线宽限期内是否有效
@@ -308,6 +348,15 @@ class LicenseManager:
                 f"如需帮助请联系：{SUPPORT_EMAIL}"
             )
 
+        # 强制验签：防止用户手工伪造缓存文件
+        cached_payload = cache.get("payload", {})
+        cached_signature = cache.get("signature", "")
+        if not self._verify_cached_signature(cached_payload, cached_signature):
+            raise RuntimeError(
+                "授权缓存签名校验失败，文件可能被伪造或篡改。\n"
+                f"请联网重新运行验证，联系：{SUPPORT_EMAIL}"
+            )
+
         if cache.get("machine_id") != self.machine_id:
             raise RuntimeError(
                 "授权与当前机器不匹配。\n"
@@ -322,7 +371,7 @@ class LicenseManager:
             )
 
         payload = cache.get("payload", {})
-        customer = payload.get("customer_name", "未知客户")
+        customer = payload.get("customer", "未知客户")
         expires_at = payload.get("expires_at", 0)
 
         try:
@@ -364,6 +413,15 @@ class LicenseManager:
             raise RuntimeError(
                 f"无法获取 [{strategy_key}] 核心参数：授权缓存损坏。\n"
                 f"请重新验证，联系：{SUPPORT_EMAIL}"
+            )
+
+        # 强制验签：防止用户伪造缓存文件注入假参数
+        cached_payload = cache.get("payload", {})
+        cached_signature = cache.get("signature", "")
+        if not self._verify_cached_signature(cached_payload, cached_signature):
+            raise RuntimeError(
+                f"无法获取 [{strategy_key}] 核心参数：缓存签名校验失败，文件可能被伪造。\n"
+                f"请联网重新运行验证，联系：{SUPPORT_EMAIL}"
             )
 
         payload = cache.get("payload", {})

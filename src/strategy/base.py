@@ -32,12 +32,15 @@ class BaseStrategy:
             self.position[sym] = 0
 
         # Pro版授权验证（钥匙模式）：策略实例化时强制验签
-        # 开源版无 license_manager 模块，import 失败自动跳过
+        # pro版必须存在 license_manager 模块，import 失败说明文件被篡改
         try:
             from src.utils.license_manager import LicenseManager
             LicenseManager().require_access()
         except ImportError:
-            pass
+            raise RuntimeError(
+                "授权模块缺失（src/utils/license_manager.py）。\n"
+                "文件可能被删除或篡改，请重新安装 Pro 版。"
+            )
 
     def activate(self):
         """激活策略"""
