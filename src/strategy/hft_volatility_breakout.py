@@ -23,15 +23,18 @@ class HFTVolatilityBreakoutStrategy(BaseStrategy):
 
     捕捉波动率突变带来的价格突破机会"""
 
-    def __init__(self, name, symbols, event_engine, window=50, z_score=2.0):
+    def __init__(self, name, symbols, event_engine, window=None, z_score=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
-        self.z_score = z_score
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_volatility_breakout")
+        self.window = params["window"]
+        self.z_score = params["z_score"]
         self.price_history = {}
         self.inventory = {}
 
         for sym in symbols:
-            self.price_history[sym] = deque(maxlen=window)
+            self.price_history[sym] = deque(maxlen=self.window)
             self.inventory[sym] = 0
 
     def on_tick(self, tick: dict, orderbook=None):

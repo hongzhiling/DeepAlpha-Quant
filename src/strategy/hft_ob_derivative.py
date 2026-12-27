@@ -23,16 +23,19 @@ class HFTOrderbookDerivativeStrategy(BaseStrategy):
 
     检测盘口变化的加速度，捕捉撤单机会"""
 
-    def __init__(self, name, symbols, event_engine, window=20):
+    def __init__(self, name, symbols, event_engine, window=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_ob_derivative")
+        self.window = params["window"]
         self.bid_vol_history = {}
         self.ask_vol_history = {}
         self.inventory = {}
 
         for sym in symbols:
-            self.bid_vol_history[sym] = deque(maxlen=window)
-            self.ask_vol_history[sym] = deque(maxlen=window)
+            self.bid_vol_history[sym] = deque(maxlen=self.window)
+            self.ask_vol_history[sym] = deque(maxlen=self.window)
             self.inventory[sym] = 0
 
     def on_tick(self, tick: dict, orderbook=None):

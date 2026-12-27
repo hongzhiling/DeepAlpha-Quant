@@ -23,15 +23,18 @@ class HFTMicroMomentumStrategy(BaseStrategy):
 
     捕捉短期价格动量进行交易"""
 
-    def __init__(self, name, symbols, event_engine, window=30, threshold=0.002):
+    def __init__(self, name, symbols, event_engine, window=None, threshold=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
-        self.threshold = threshold
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_micro_momentum")
+        self.window = params["window"]
+        self.threshold = params["threshold"]
         self.price_history = {}
         self.inventory = {}
 
         for sym in symbols:
-            self.price_history[sym] = deque(maxlen=window)
+            self.price_history[sym] = deque(maxlen=self.window)
             self.inventory[sym] = 0
 
     def on_tick(self, tick: dict, orderbook=None):

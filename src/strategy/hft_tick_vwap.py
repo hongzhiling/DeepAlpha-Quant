@@ -22,15 +22,18 @@ class HFTTickVWAPStrategy(BaseStrategy):
 
     计算滚动Tick的交易量加权均价，当价格偏离时进行交易"""
 
-    def __init__(self, name, symbols, event_engine, window=100, dev_threshold=0.0015):
+    def __init__(self, name, symbols, event_engine, window=None, dev_threshold=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
-        self.dev_threshold = dev_threshold
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_tick_vwap")
+        self.window = params["window"]
+        self.dev_threshold = params["dev_threshold"]
         self.trade_queues = {}
         self.inventory = {}
 
         for sym in symbols:
-            self.trade_queues[sym] = deque(maxlen=window)
+            self.trade_queues[sym] = deque(maxlen=self.window)
             self.inventory[sym] = 0
 
     def on_tick(self, tick: dict, orderbook=None):

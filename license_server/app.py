@@ -22,6 +22,17 @@ PUBLIC_KEY_PATH = os.path.join(BASE_DIR, "server_public_key.pem")
 
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "change-me-in-production")
 
+# HFT 策略核心参数（由服务器下发，客户端无源码）
+# 这些参数是策略运行的"灵魂"，没有它们策略即使有源码也是空壳
+CORE_PARAMS = {
+    "hft_ofi": {"window": 10, "threshold": 500, "trade_vol": 100, "max_pos": 2000},
+    "hft_imbalance": {"window": 20, "threshold": 0.7},
+    "hft_micro_momentum": {"window": 30, "threshold": 0.002},
+    "hft_ob_derivative": {"window": 20},
+    "hft_tick_vwap": {"window": 100, "dev_threshold": 0.0015},
+    "hft_volatility_breakout": {"window": 50, "z_score": 2.0},
+}
+
 app = FastAPI(title="DeepAlpha-Quant Pro License Server")
 
 
@@ -189,6 +200,7 @@ def verify(req: VerifyRequest):
             "customer": row["customer_name"],
             "issued_at": row["issued_at"],
             "expires_at": row["expires_at"],
+            "core_params": CORE_PARAMS,
         }
         return {"valid": True, "payload": payload, "signature": sign_payload(payload)}
 

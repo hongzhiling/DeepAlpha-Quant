@@ -22,15 +22,18 @@ class HFTImbalanceStrategy(BaseStrategy):
 
     计算盘口失衡度进行交易决策"""
 
-    def __init__(self, name, symbols, event_engine, window=20, threshold=0.7):
+    def __init__(self, name, symbols, event_engine, window=None, threshold=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
-        self.threshold = threshold
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_imbalance")
+        self.window = params["window"]
+        self.threshold = params["threshold"]
         self.imbalance_history = {}
         self.inventory = {}
 
         for sym in symbols:
-            self.imbalance_history[sym] = deque(maxlen=window)
+            self.imbalance_history[sym] = deque(maxlen=self.window)
             self.inventory[sym] = 0
 
     def on_tick(self, tick: dict, orderbook=None):

@@ -305,3 +305,43 @@ class LicenseManager:
             pass
 
         logger.info(f"授权验证通过 [{customer}]")
+
+    def get_core_params(self, strategy_key: str) -> dict:
+        """从授权缓存中获取指定HFT策略的核心参数
+
+        核心参数由授权服务器下发，客户端源码中不硬编码。
+        没有有效授权的客户无法获取正确参数，策略跑不出信号。
+
+        Args:
+            strategy_key: str - 策略标识，如 "hft_ofi"
+
+        Returns:
+            dict - 该策略的核心参数字典
+
+        Raises:
+            RuntimeError: 无授权或无该策略参数时抛出"""
+        if not os.path.exists(CACHE_FILE):
+            raise RuntimeError(
+                f"无法获取 [{strategy_key}] 核心参数：授权未激活。\n"
+                f"请先运行授权验证，联系：{SUPPORT_EMAIL}"
+            )
+
+        try:
+            with open(CACHE_FILE, 'r', encoding='utf-8') as f:
+                cache = json.load(f)
+        except Exception:
+            raise RuntimeError(
+                f"无法获取 [{strategy_key}] 核心参数：授权缓存损坏。\n"
+                f"请重新验证，联系：{SUPPORT_EMAIL}"
+            )
+
+        payload = cache.get("payload", {})
+        core_params = payload.get("core_params", {})
+
+        if strategy_key not in core_params:
+            raise RuntimeError(
+                f"无法获取 [{strategy_key}] 核心参数：该策略未授权。\n"
+                f"如需解锁此策略，请联系：{SUPPORT_EMAIL}"
+            )
+
+        return core_params[strategy_key]

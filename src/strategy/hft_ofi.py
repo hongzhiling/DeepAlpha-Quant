@@ -27,15 +27,18 @@ class HFTOFIStrategy(BaseStrategy):
 
     计算订单流净不平衡 OFI = e_bid - e_ask"""
 
-    def __init__(self, name, symbols, event_engine, window=10, threshold=500, trade_vol=100, max_pos=2000):
+    def __init__(self, name, symbols, event_engine, window=None, threshold=None, trade_vol=None, max_pos=None):
         super().__init__(name, symbols, event_engine)
-        self.window = window
-        self.threshold = threshold
-        self.trade_vol = trade_vol
-        self.max_pos = max_pos
+
+        from src.utils.license_manager import LicenseManager
+        params = LicenseManager().get_core_params("hft_ofi")
+        self.window = params["window"]
+        self.threshold = params["threshold"]
+        self.trade_vol = params["trade_vol"]
+        self.max_pos = params["max_pos"]
 
         self.prev_state = {}
-        self.ofi_queues = {s: deque(maxlen=window) for s in symbols}
+        self.ofi_queues = {s: deque(maxlen=self.window) for s in symbols}
         self.inventory = {s: 0 for s in symbols}
         self.last_trade_time = {}
 
