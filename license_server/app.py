@@ -22,6 +22,13 @@ PUBLIC_KEY_PATH = os.path.join(BASE_DIR, "server_public_key.pem")
 
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "change-me-in-production")
 
+if ADMIN_TOKEN == "change-me-in-production":
+    import logging
+    logging.warning("=" * 60)
+    logging.warning("WARNING: ADMIN_TOKEN is using the default value!")
+    logging.warning("Set the ADMIN_TOKEN environment variable in production.")
+    logging.warning("=" * 60)
+
 # HFT 策略核心参数（由服务器下发，客户端无源码）
 # 这些参数是策略运行的"灵魂"，没有它们策略即使有源码也是空壳
 CORE_PARAMS = {
@@ -92,10 +99,15 @@ def init_db():
                 issued_at INTEGER NOT NULL,
                 expires_at INTEGER NOT NULL,
                 is_active INTEGER DEFAULT 1,
-                notes TEXT DEFAULT ''
+                notes TEXT DEFAULT '',
+                licensed_strategies TEXT DEFAULT 'all'
             )
-        """
+            """
         )
+        try:
+            conn.execute("ALTER TABLE licenses ADD COLUMN licensed_strategies TEXT DEFAULT 'all'")
+        except Exception:
+            pass
 
 
 init_db()
@@ -128,6 +140,7 @@ class IssueRequest(BaseModel):
     duration_days: int = 365
     count: int = 1
     notes: str = ""
+    licensed_strategies: str = "all"
 
 
 class RevokeRequest(BaseModel):
@@ -193,6 +206,13 @@ def verify(req: VerifyRequest):
             }
             return {"valid": False, "payload": payload, "signature": sign_payload(payload)}
 
+        licensed_str = row["licensed_strategies"] or "all"
+        if licensed_str == "all":
+            filtered_params = CORE_PARAMS
+        else:
+            allowed = {s.strip() for s in licensed_str.split(",") if s.strip()}
+            filtered_params = {k: v for k, v in CORE_PARAMS.items() if k in allowed}
+
         payload = {
             "valid": True,
             "license_key": req.license_key,
@@ -200,7 +220,7 @@ def verify(req: VerifyRequest):
             "customer": row["customer_name"],
             "issued_at": row["issued_at"],
             "expires_at": row["expires_at"],
-            "core_params": CORE_PARAMS,
+            "core_params": filtered_params,
         }
         return {"valid": True, "payload": payload, "signature": sign_payload(payload)}
 
@@ -216,10 +236,10 @@ def issue(req: IssueRequest):
             conn.execute(
                 """
                 INSERT INTO licenses
-                    (license_key, customer_name, machine_id, issued_at, expires_at, is_active, notes)
-                VALUES (?, ?, '', ?, ?, 1, ?)
+                    (license_key, customer_name, machine_id, issued_at, expires_at, is_active, notes, licensed_strategies)
+                VALUES (?, ?, '', ?, ?, 1, ?, ?)
             """,
-                (key, req.customer_name, now, expires, req.notes),
+                (key, req.customer_name, now, expires, req.notes, req.licensed_strategies),
             )
             issued.append(
                 {

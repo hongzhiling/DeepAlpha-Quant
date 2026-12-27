@@ -313,6 +313,11 @@ class LicenseManager:
             if time.time() - cached_at > OFFLINE_GRACE_PERIOD:
                 return False
 
+            payload = cache.get("payload", {})
+            signature = cache.get("signature", "")
+            if not self._verify_cached_signature(payload, signature):
+                return False
+
             return True
         except Exception:
             return False
