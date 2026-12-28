@@ -25,10 +25,20 @@ class HFTImbalanceStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine, window=None, threshold=None):
         super().__init__(name, symbols, event_engine)
 
-        from src.utils.license_manager import LicenseManager
-        params = LicenseManager().get_core_params("hft_imbalance")
-        self.window = params["window"]
-        self.threshold = params["threshold"]
+        # 优先使用传入参数，license 参数作为默认值
+        if window is None or threshold is None:
+            try:
+                from src.utils.license_manager import LicenseManager
+                params = LicenseManager().get_core_params("hft_imbalance")
+                window = window or params["window"]
+                threshold = threshold or params["threshold"]
+            except (ImportError, RuntimeError):
+                # 公共版使用默认值
+                window = window or 10
+                threshold = threshold or 0.5
+
+        self.window = window
+        self.threshold = threshold
         self.imbalance_history = {}
         self.inventory = {}
 

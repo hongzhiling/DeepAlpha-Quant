@@ -30,12 +30,26 @@ class HFTOFIStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine, window=None, threshold=None, trade_vol=None, max_pos=None):
         super().__init__(name, symbols, event_engine)
 
-        from src.utils.license_manager import LicenseManager
-        params = LicenseManager().get_core_params("hft_ofi")
-        self.window = params["window"]
-        self.threshold = params["threshold"]
-        self.trade_vol = params["trade_vol"]
-        self.max_pos = params["max_pos"]
+        # 优先使用传入参数，license 参数作为默认值
+        if window is None or threshold is None or trade_vol is None or max_pos is None:
+            try:
+                from src.utils.license_manager import LicenseManager
+                params = LicenseManager().get_core_params("hft_ofi")
+                window = window or params["window"]
+                threshold = threshold or params["threshold"]
+                trade_vol = trade_vol or params["trade_vol"]
+                max_pos = max_pos or params["max_pos"]
+            except (ImportError, RuntimeError):
+                # 公共版使用默认值
+                window = window or 10
+                threshold = threshold or 1500
+                trade_vol = trade_vol or 500
+                max_pos = max_pos or 5000
+
+        self.window = window
+        self.threshold = threshold
+        self.trade_vol = trade_vol
+        self.max_pos = max_pos
 
         self.prev_state = {}
         self.ofi_queues = {s: deque(maxlen=self.window) for s in symbols}

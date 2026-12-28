@@ -21,6 +21,19 @@ import logging
 import sys
 from datetime import datetime
 
+# 在模块加载时定义 SUCCESS 级别（只执行一次）
+logging.SUCCESS = 25
+logging.addLevelName(logging.SUCCESS, 'SUCCESS')
+
+def _success(self, message, *args, **kwargs):
+    if self.isEnabledFor(logging.SUCCESS):
+        self._log(logging.SUCCESS, message, args, **kwargs)
+
+# 只在 Logger 类没有 success 方法时才添加
+if not hasattr(logging.Logger, 'success'):
+    logging.Logger.success = _success
+
+
 class ColoredFormatter(logging.Formatter):
     """彩色日志格式化器
 
@@ -72,15 +85,5 @@ def get_logger(name: str = "DeepAlpha"):
 
     # 添加处理器
     logger.addHandler(console_handler)
-
-    # 添加 success 级别
-    logging.SUCCESS = 25
-    logging.addLevelName(logging.SUCCESS, 'SUCCESS')
-
-    def success(self, message, *args, **kwargs):
-        if self.isEnabledFor(logging.SUCCESS):
-            self._log(logging.SUCCESS, message, args, **kwargs)
-
-    logging.Logger.success = success
 
     return logger

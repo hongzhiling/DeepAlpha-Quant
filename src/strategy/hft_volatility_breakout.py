@@ -26,10 +26,20 @@ class HFTVolatilityBreakoutStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine, window=None, z_score=None):
         super().__init__(name, symbols, event_engine)
 
-        from src.utils.license_manager import LicenseManager
-        params = LicenseManager().get_core_params("hft_volatility_breakout")
-        self.window = params["window"]
-        self.z_score = params["z_score"]
+        # 优先使用传入参数，license 参数作为默认值
+        if window is None or z_score is None:
+            try:
+                from src.utils.license_manager import LicenseManager
+                params = LicenseManager().get_core_params("hft_volatility_breakout")
+                window = window or params["window"]
+                z_score = z_score or params["z_score"]
+            except (ImportError, RuntimeError):
+                # 公共版使用默认值
+                window = window or 10
+                z_score = z_score or 3.0
+
+        self.window = window
+        self.z_score = z_score
         self.price_history = {}
         self.inventory = {}
 

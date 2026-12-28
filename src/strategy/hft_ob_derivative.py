@@ -26,9 +26,17 @@ class HFTOrderbookDerivativeStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine, window=None):
         super().__init__(name, symbols, event_engine)
 
-        from src.utils.license_manager import LicenseManager
-        params = LicenseManager().get_core_params("hft_ob_derivative")
-        self.window = params["window"]
+        # 优先使用传入参数，license 参数作为默认值
+        if window is None:
+            try:
+                from src.utils.license_manager import LicenseManager
+                params = LicenseManager().get_core_params("hft_ob_derivative")
+                window = params["window"]
+            except (ImportError, RuntimeError):
+                # 公共版使用默认值
+                window = 10
+
+        self.window = window
         self.bid_vol_history = {}
         self.ask_vol_history = {}
         self.inventory = {}

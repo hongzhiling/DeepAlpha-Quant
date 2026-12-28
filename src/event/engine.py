@@ -20,18 +20,38 @@ logger = get_logger()
 class Event:
     """事件类
     
-    封装事件类型和数据"""
+    封装事件类型和数据
+    
+    兼容两种用法：
+    1. Event(EventType.TICK, data) - 推荐
+    2. Event('TICK', data) - 字符串模式（向后兼容）
+    """
     
     def __init__(self, event_type, data=None):
         """
         初始化事件
         
         Args:
-            event_type: str - 事件类型
+            event_type: EventType 或 str - 事件类型
             data: any - 事件数据（可选）
         """
+        # 如果是字符串，转换为枚举（如果可能）
+        if isinstance(event_type, str):
+            try:
+                from src.event.types import EventType
+                event_type = EventType(event_type)
+            except (ValueError, ImportError):
+                pass  # 保持字符串类型
+        
         self.type = event_type
-        self.data = data
+        self.data = data if data else {}
+        
+    @property
+    def type_name(self):
+        """获取事件类型名称（字符串形式）"""
+        if hasattr(self.type, 'name'):
+            return self.type.name
+        return str(self.type)
 
 
 class EventEngine:
@@ -45,16 +65,24 @@ class EventEngine:
         self._running = False
         self._thread = None
 
+    def _normalize_key(self, event_type):
+        """统一事件类型键（支持枚举和字符串）"""
+        if hasattr(event_type, 'name'):
+            return event_type.name
+        return str(event_type)
+
     def register(self, event_type, handler):
         """注册事件处理器"""
-        if event_type not in self._handlers:
-            self._handlers[event_type] = []
-        self._handlers[event_type].append(handler)
+        key = self._normalize_key(event_type)
+        if key not in self._handlers:
+            self._handlers[key] = []
+        self._handlers[key].append(handler)
 
     def unregister(self, event_type, handler):
         """取消注册事件处理器"""
-        if event_type in self._handlers and handler in self._handlers[event_type]:
-            self._handlers[event_type].remove(handler)
+        key = self._normalize_key(event_type)
+        if key in self._handlers and handler in self._handlers[key]:
+            self._handlers[key].remove(handler)
 
     def put(self, event):
         """发布事件"""
@@ -66,8 +94,11 @@ class EventEngine:
             try:
                 event = self._queue.get(timeout=1)
 
-                if event.type in self._handlers:
-                    for handler in self._handlers[event.type]:
+                # 统一获取事件类型键（与 register 保持一致）
+                event_type_key = self._normalize_key(event.type)
+
+                if event_type_key in self._handlers:
+                    for handler in self._handlers[event_type_key]:
                         try:
                             handler(event)
                         except Exception as e:
@@ -101,11 +132,18 @@ class SyncEventEngine:
         self._queue = []
         self._handlers = {}
     
+    def _normalize_key(self, event_type):
+        """统一事件类型键（支持枚举和字符串）"""
+        if hasattr(event_type, 'name'):
+            return event_type.name
+        return str(event_type)
+    
     def register(self, event_type, handler):
         """注册事件处理器"""
-        if event_type not in self._handlers:
-            self._handlers[event_type] = []
-        self._handlers[event_type].append(handler)
+        key = self._normalize_key(event_type)
+        if key not in self._handlers:
+            self._handlers[key] = []
+        self._handlers[key].append(handler)
     
     def put(self, event):
         """发布事件（同步执行）"""
@@ -116,9 +154,10 @@ class SyncEventEngine:
     def _process_event(self, event):
         """处理单个事件"""
         event_type = event.type if hasattr(event, 'type') else event
+        event_type_key = self._normalize_key(event_type)
         
-        if event_type in self._handlers:
-            for handler in self._handlers[event_type]:
+        if event_type_key in self._handlers:
+            for handler in self._handlers[event_type_key]:
                 try:
                     handler(event)
                 except Exception as e:

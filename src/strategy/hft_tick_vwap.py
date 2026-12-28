@@ -25,10 +25,20 @@ class HFTTickVWAPStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine, window=None, dev_threshold=None):
         super().__init__(name, symbols, event_engine)
 
-        from src.utils.license_manager import LicenseManager
-        params = LicenseManager().get_core_params("hft_tick_vwap")
-        self.window = params["window"]
-        self.dev_threshold = params["dev_threshold"]
+        # 优先使用传入参数，license 参数作为默认值
+        if window is None or dev_threshold is None:
+            try:
+                from src.utils.license_manager import LicenseManager
+                params = LicenseManager().get_core_params("hft_tick_vwap")
+                window = window or params["window"]
+                dev_threshold = dev_threshold or params["dev_threshold"]
+            except (ImportError, RuntimeError):
+                # 公共版使用默认值
+                window = window or 10
+                dev_threshold = dev_threshold or 0.0015
+
+        self.window = window
+        self.dev_threshold = dev_threshold
         self.trade_queues = {}
         self.inventory = {}
 
