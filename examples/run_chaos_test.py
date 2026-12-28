@@ -57,7 +57,7 @@ def run_chaos_simulation():
     engine = EventEngine()
     engine.start()
     
-    broker = PaperBroker(engine)
+    broker = PaperBroker()
     engine.register(EventType.SIGNAL, broker.process_signal)
     
     strategy = HFTImbalanceStrategy(

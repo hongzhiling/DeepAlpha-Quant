@@ -58,7 +58,7 @@ def run_live_hft():
     engine.start()
     
     # 启动模拟交易所（安全隔离）
-    broker = PaperBroker(engine)
+    broker = PaperBroker()
     engine.register(EventType.SIGNAL, broker.process_signal)
     
     # 初始化高频盘口策略（沪深300ETF，高流动性）

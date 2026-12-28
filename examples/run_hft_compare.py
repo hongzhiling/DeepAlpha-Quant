@@ -137,7 +137,7 @@ def run_hft_leaderboard(mode="synthetic", filepath=None):
     for name, strategy in competitors:
         engine = EventEngine()
         replay = L2ReplayEngine(df_ticks)
-        broker = PaperBroker(engine)
+        broker = PaperBroker()
         
         replay.start(lambda tick: strategy.on_tick(tick))
         

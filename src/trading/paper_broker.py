@@ -71,3 +71,21 @@ class PaperBroker:
             'positions': dict(self.positions),
             'total_trades': len(self.trade_history)
         }
+    
+    def process_signal(self, event):
+        """处理交易信号事件
+        
+        Args:
+            event: Event - 包含交易信号的事件
+        """
+        signal = event.data
+        if not signal:
+            return
+        
+        symbol = signal.get('symbol')
+        direction = signal.get('action') or signal.get('direction')
+        quantity = signal.get('vol') or signal.get('quantity', 0)
+        price = signal.get('price', 0)
+        
+        if symbol and direction and quantity > 0 and price > 0:
+            self.execute_order(symbol, direction, quantity, price)

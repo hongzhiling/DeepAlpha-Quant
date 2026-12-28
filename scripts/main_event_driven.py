@@ -34,7 +34,7 @@ def main():
     if MODE == "REAL":
         gateway = QMTGateway(event_engine)
     else:
-        gateway = PaperBroker(event_engine)
+        gateway = PaperBroker()
         
     # 注册事件回调
     def on_tick(event):
