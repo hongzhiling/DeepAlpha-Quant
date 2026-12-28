@@ -105,9 +105,6 @@ python manage.py doctor
 ```bash
 # 运行 MACD 示例策略回测
 python manage.py backtest --start 2024.01.01 --end 2024.12.31 --strategy macd_demo
-
-# 查看回测报告
-python manage.py report
 ```
 
 ### 第三步：启动实时仪表盘
@@ -148,7 +145,7 @@ python manage.py mine
 # 编辑 config/base.yaml，设置账户信息
 
 # 启动实盘交易
-python manage.py run --mode LIVE
+python manage.py run --mode REAL
 ```
 
 ---
@@ -244,7 +241,7 @@ self.send_order(
     symbol="600519.SH",
     direction="BUY",
     price=1800.0,
-    vol=100
+    quantity=100
 )
 ```
 
@@ -271,7 +268,7 @@ from src.backtest.engine import BacktestEngine
 from src.strategy.macd_demo import MACDStrategy
 
 # 创建回测引擎
-engine = BacktestEngine(config_path="config/backtest.yaml")
+engine = BacktestEngine()
 
 # 创建策略
 strategy = MACDStrategy(
@@ -337,9 +334,9 @@ risk_control:
 ### QMT 网关配置
 
 ```python
-from src.trading.qmt_gateway import QMTLiveGateway
+from src.trading.qmt_gateway import QMTGateway
 
-gateway = QMTLiveGateway(
+gateway = QMTGateway(
     event_engine=event_engine,
     account_id="your_account_id",
     mini_qmt_path=r"D:\国金证券QMT交易端\userdata_mini"
@@ -351,10 +348,9 @@ gateway = QMTLiveGateway(
 ```python
 from src.risk.compliance import ComplianceChecker
 
-checker = ComplianceChecker(
-    max_concentration=0.3,    # 单票最大仓位 30%
-    max_cancel_rate=0.4       # 撤单率预警线 40%
-)
+checker = ComplianceChecker()
+# max_concentration 可在实例后设置
+checker.max_concentration = 0.3    # 单票最大仓位 30%
 ```
 
 ## 深度学习模型使用
@@ -452,9 +448,9 @@ python manage.py dashboard
 ### 状态备份
 
 ```python
-from src.utils.recovery import SystemRecoveryManager
+from src.utils.recovery import RecoveryManager
 
-recovery = SystemRecoveryManager()
+recovery = RecoveryManager()
 
 # 手动保存状态
 recovery.save_checkpoint(

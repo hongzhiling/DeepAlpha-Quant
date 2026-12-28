@@ -167,11 +167,11 @@
 # 创建数据库
 python manage.py init
 
-# 导入历史数据
-python manage.py import --source tushare --start 2020-01-01 --end 2024-12-31
+# 拉取当日真实数据入库
+python manage.py fetch-data
 
-# 初始化因子表
-python manage.py init-factors
+# 生成仿真 K 线数据（默认365天）
+python manage.py gen-data --days 365
 ```
 
 ## 数据权限

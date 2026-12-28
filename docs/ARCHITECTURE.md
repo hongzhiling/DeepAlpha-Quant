@@ -23,7 +23,7 @@
        ⬇️ (分发 EVENT_TICK)
 [Strategy (策略模块)]
        ⬇️ (计算完成, 发出 EVENT_SIGNAL)
-[RiskManager (风控模块)]
+[ComplianceChecker (风控模块)]
        ⬇️ (检查通过, 发出 EVENT_ORDER)
 [ExecutionGateway (交易网关)]
        ⬇️ (发往交易所, 收到回报)
@@ -42,6 +42,6 @@
 4.1 进程守护
 通过 Docker 的 restart: always 或 Supervisor 守护进程，确保主程序崩溃后立即重启。
 4.2 状态恢复 (State Recovery)
-    1.崩溃前: StateManager 每隔 5 分钟或在关键交易后，将策略上下文 (Context) 序列化至 logs/checkpoints/。
+    1.崩溃前: RecoveryManager 每隔 5 分钟或在关键交易后，将策略上下文 (Context) 序列化至 logs/checkpoints/。
     2.重启时: 系统检测到存在 Checkpoint，自动加载最新的 pkl 文件，恢复 self.pos, self.params 等变量。
     3.效果: 就像从未崩溃过一样，继续运行。

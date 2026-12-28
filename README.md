@@ -82,7 +82,7 @@
 内置经过严苛金融数学算子保护的**遗传规划算法 (Genetic Programming, GP)**。直连数据库拉取截面数据，利用机器算力自动繁衍、变异出人类无法直观构建的高 IC 值 Alpha 因子。
 
 ### 5. 毫秒级微观高频交易 (Microstructure & HFT)
-内置 `L2ReplayEngine` 逐笔回放引擎与 5 档盘口重构器。提供工业级高频策略基准：
+内置 `ReplayEngine` 逐笔回放引擎与 5 档盘口重构器。提供工业级高频策略基准：
 * **OFI (订单流不平衡)**: 毫秒级捕捉主力暗盘动向
 * **Micro-Price Scalper**: 挂单量交叉加权定价，结合严格的库存管理进行日内剥头皮
 
@@ -196,9 +196,6 @@ cd DeepAlpha-Quant
 
 # 运行 MACD 示例策略回测
 python manage.py backtest --start 2024.01.01 --end 2024.12.31 --strategy macd_demo
-
-# 查看回测结果
-python manage.py report
 ```
 
 ### 🎯 第三步：启动实时仪表盘
@@ -233,7 +230,7 @@ cd DeepAlpha-Quant
 # 1. 安装 xtquant 库
 # 2. 配置 config/base.yaml 中的账户信息
 # 3. 启动实盘交易
-python manage.py run --mode LIVE
+python manage.py run --mode REAL
 ```
 
 ---
@@ -246,7 +243,7 @@ python manage.py run --mode LIVE
 | **策略开发** | 编写第一个策略 | 参考 `src/strategy/macd_demo.py` |
 | **回测验证** | 测试策略性能 | `python manage.py backtest` |
 | **参数优化** | 调优策略参数 | `python manage.py tune` |
-| **实盘连接** | 连接券商网关 | `python manage.py run --mode LIVE` |
+| **实盘连接** | 连接券商网关 | `python manage.py run --mode REAL` |
 | **监控运维** | 实时监控仪表盘 | `python manage.py dashboard` |
 
 ---
@@ -259,7 +256,7 @@ python manage.py run --mode LIVE
 |------|------|------|
 | `init` | 初始化环境 | 无 |
 | `doctor` | 系统自检 | 无 |
-| `run` | 启动交易引擎 | `--mode` (PAPER/LIVE) |
+| `run` | 启动交易引擎 | `--mode` (PAPER/REAL) |
 | `dashboard` | 启动仪表盘 | 无 |
 | `test` | 运行单元测试 | 无 |
 | `backtest` | 运行回测 | `--start`, `--end`, `--strategy` |
