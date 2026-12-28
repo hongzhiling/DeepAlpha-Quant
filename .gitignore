@@ -1,6 +1,12 @@
 src/utils/license_manager.py
 tools/generate_license.py
 
+# License server (production)
+license_server/
+license_server_backup/
+*.pem
+licenses.db
+
 # Cache directories
 __pycache__/
 .pytest_cache/
@@ -12,9 +18,3 @@ data/milvus/
 # Log files
 *.log
 debug.log
-
-# License server production files (never commit!)
-license_server/
-license_server_backup/
-*.pem
-licenses.db

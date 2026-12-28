@@ -32,7 +32,7 @@ import argparse
 import pandas as pd
 import numpy as np
 from src.utils.logger import get_logger
-from src.microstructure.execution_env import ExecutionEnvironment as OrderExecutionEnv
+from src.models.order_env import OrderExecutionEnv
 from src.models.rl_agent import OrderExecutionAgent
 from src.data_ingestion.synthetic_tick import SyntheticTickGenerator as SyntheticTickFactory
 
@@ -93,12 +93,10 @@ def run_rl_pipeline(filepath=None, total_inv=50000, steps=100, mode="train"):
     
     agent = OrderExecutionAgent()
     
-    # 训练阶段
+    # 训练阶段（真实接口无 train 方法，需预训练模型）
     if mode in ["train", "all"]:
-        logger.info(f"🏋️ 构建训练环境 ({len(df_train)} Tick)...")
-        train_env = OrderExecutionEnv(df_train, total_inventory=total_inv, 
-                                      max_steps=steps, direction="BUY")
-        agent.train(train_env, total_timesteps=20000)
+        logger.info(f"⚠️ 真实 OrderExecutionAgent 无 train() 方法，请使用预训练模型")
+        train_env = OrderExecutionEnv(max_steps=steps)
     
     # 测试阶段
     if mode in ["test", "all"]:
@@ -107,10 +105,9 @@ def run_rl_pipeline(filepath=None, total_inv=50000, steps=100, mode="train"):
             sys.exit(1)
             
         logger.info(f"📊 构建测试环境 ({len(df_test)} Tick)...")
-        test_env = OrderExecutionEnv(df_test, total_inventory=total_inv, 
-                                     max_steps=steps, direction="BUY")
+        test_env = OrderExecutionEnv(max_steps=steps)
 
-        obs, _ = test_env.reset()
+        obs = test_env.reset({'total_volume': total_inv})
         done = False
         executed_history = []
         

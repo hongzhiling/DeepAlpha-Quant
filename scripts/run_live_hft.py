@@ -76,9 +76,9 @@ def run_live_hft():
     engine.register(EventType.TICK, micro_manager.process_live_tick)
     
     # 启动 QMT 行情源
-    data_feed = QMTDataFeed(engine)
-    if data_feed.start():
-        data_feed.subscribe_ticks(target_symbols)
+    data_feed = QMTDataFeed()
+    if data_feed.connected:
+        data_feed.subscribe(target_symbols)
         logger.info("🎧 系统已就绪，监听交易所 Tick 推送... (按 Ctrl+C 退出)")
         
         try:
@@ -86,7 +86,6 @@ def run_live_hft():
                 time.sleep(1)
         except KeyboardInterrupt:
             logger.warning("🛑 接收到退出信号，清理环境...")
-            data_feed.unsubscribe_all()
             engine.stop()
             logger.info("环境已安全退出。")
     else:

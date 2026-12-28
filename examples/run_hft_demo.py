@@ -107,8 +107,10 @@ def run_hft_simulation(data_mode: str = "synthetic", filepath=None, strat_name: 
         df_ticks = SyntheticTickFactory.generate_hft_ticks("SYNTH_QUANT", num_ticks=8000)
         target_symbols = ["SYNTH_QUANT"]
     
-    # 实例化回放引擎
-    engine = L2ReplayEngine()
+    # 实例化事件引擎和回放引擎
+    from src.event.engine import EventEngine
+    engine = EventEngine()
+    replay = L2ReplayEngine(df_ticks)
     
     # 策略路由
     if strat_name == "imbalance":
@@ -142,9 +144,9 @@ def run_hft_simulation(data_mode: str = "synthetic", filepath=None, strat_name: 
         logger.error(f"Unknown strategy: {strat_name}")
         sys.exit(1)
     
-    # 执行极速撮合回放
+    # 执行极速撮合回放（真实接口为 start(callback)）
     logger.info(f"⏳ Starting tick-by-tick replay and matching...")
-    engine.run(df_ticks, strategy)
+    replay.start(lambda tick: strategy.on_tick(tick))
 
 
 if __name__ == "__main__":

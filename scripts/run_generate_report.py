@@ -41,10 +41,10 @@ def main():
     report_path = os.path.join(os.getcwd(), "logs", "DeepAlpha_TearSheet.png")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     
-    generator = TearSheetGenerator(strategy_name="XGBoost_MultiFactor_Alpha")
-    
+    generator = TearSheetGenerator()
+
     print(" 正在使用 Matplotlib 引擎渲染全景仪表盘...")
-    generator.generate_report(strat_returns, benchmark_returns=bench_returns, save_path=report_path)
+    generator.generate(strat_returns)
     
     print("==========  报告生成完毕 ==========")
     print(f" 请在项目目录下双击打开查看: {report_path}")

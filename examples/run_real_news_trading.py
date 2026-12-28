@@ -60,18 +60,17 @@ def run_ultimate_news_demonstration():
 
 
     # 3. 初始化全市场 5大快讯雷达
-    crawler = LiveNewsCrawler(engine, poll_interval=8)
-    crawler.start()
+    crawler = LiveNewsCrawler()
+    news_data = crawler.crawl()
     
     try:
-        logger.info("系统已完全接入中国公网金融信息流。请耐心等待，直到五大平台任一发布有关热门龙头的新闻...")
-        logger.info("(此过程完全依赖现实世界是否在发新闻。如果等待太久，说明当前是资讯淡季，按 Ctrl+C 退出)")
+        logger.info(f"系统已抓取到 {len(news_data)} 条新闻资讯。")
+        logger.info("(按 Ctrl+C 退出)")
         while True:
             time.sleep(1)
             
     except KeyboardInterrupt:
         logger.warning("接收到退出指令，正在关闭全网雷达...")
-        crawler.stop()
         engine.stop()
 
 if __name__ == "__main__":

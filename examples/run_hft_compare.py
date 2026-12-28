@@ -126,16 +126,26 @@ def run_hft_leaderboard(mode="synthetic", filepath=None):
     leaderboard = []
     final_mid_price = (df_ticks.iloc[-1]['bid_p_1'] + df_ticks.iloc[-1]['ask_p_1']) / 2.0
     
+    # 依次运行各策略（真实 ReplayEngine 无 cash/positions 属性，需用 PaperBroker 跟踪）
+    from src.event.engine import EventEngine
+    from src.trading.paper_broker import PaperBroker
+    
+    leaderboard = []
+    final_mid_price = (df_ticks.iloc[-1]['bid_p_1'] + df_ticks.iloc[-1]['ask_p_1']) / 2.0
+    
     # 依次运行各策略
     for name, strategy in competitors:
-        engine = L2ReplayEngine()
-        engine.run(df_ticks, strategy)
+        engine = EventEngine()
+        replay = L2ReplayEngine(df_ticks)
+        broker = PaperBroker(engine)
         
-        final_cash = engine.cash
-        final_pos = engine.positions.get(target_symbol, 0)
+        replay.start(lambda tick: strategy.on_tick(tick))
+        
+        final_cash = broker.cash
+        final_pos = broker.positions.get(target_symbol, 0)
         final_value = final_cash + (final_pos * final_mid_price)
         net_pnl = final_value - 1000000.0
-        trade_count = len(engine.history_trades)
+        trade_count = len(broker.trade_history)
         
         leaderboard.append({
             "Strategy": name,

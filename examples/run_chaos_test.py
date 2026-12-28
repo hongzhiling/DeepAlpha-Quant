@@ -39,8 +39,13 @@ class MockLiveManager:
     def process_live_tick(self, event):
         """处理实时 Tick：更新订单簿并通知策略"""
         tick = event.data
-        ob = OrderBook(tick['symbol'])
-        ob.update_from_tick(tick)
+        ob = OrderBook()
+        if 'bids' in tick and tick['bids']:
+            for price, volume in tick['bids']:
+                ob.update_bid(price, volume)
+        if 'asks' in tick and tick['asks']:
+            for price, volume in tick['asks']:
+                ob.update_ask(price, volume)
         self.strategy.on_tick(tick, orderbook=ob)
 
 
@@ -65,7 +70,8 @@ def run_chaos_simulation():
     
     # 启动混沌猴子（20%丢包，30%延迟）
     monkey = ChaosMonkey(engine, drop_rate=0.20, latency_prob=0.30, max_latency=1.0)
-    monkey.unleash()
+    monkey.simulate_db_failure()
+    monkey.simulate_network_partition()
     
     # 模拟交易所数据推送
     def exchange_feed():

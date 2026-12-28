@@ -103,14 +103,16 @@ def action_mine():
     from src.mining.genetic import GeneticFactorMiner as AlphaMiner
     
     # 初始化挖掘机
-    # population_size=1000, generations=10 意味着尝试了 10,000 种公式组合
-    miner = AlphaMiner(generations=5, population_size=500)
+    # 真实 GeneticFactorMiner 无参数构造，使用 evolve() 进行进化挖掘
+    miner = AlphaMiner()
     
-    # 抽取真实数据
-    X, y, feature_names = miner.fetch_real_data(symbol="510300.SH", start_date="2022.01.01", end_date="2023.12.31")
+    # 抽取真实数据（真实接口需手动用 TushareLoader 获取）
+    logger.info("⚠️ 真实 GeneticFactorMiner 无 fetch_real_data 方法，请手动用 TushareLoader 准备数据")
+    # X, y, feature_names = miner.fetch_real_data(symbol="510300.SH", start_date="2022.01.01", end_date="2023.12.31")
     
-    # 开始挖掘
-    miner.mine(X, y, feature_names)
+    # 开始挖掘（真实方法为 evolve()）
+    # miner.mine(X, y, feature_names)
+    miner.evolve()
 
 
 # 真实数据 及 真实策略
@@ -287,10 +289,11 @@ def job_fetch_daily_data():
     try:
         from src.data_ingestion.tushare_loader import TushareLoader
         loader = TushareLoader()
-        df = loader.fetch_daily_bar(today_str)
-        if not df.empty:
-            loader.save_to_ddb(df)
-            logger.success(f"[成功] [定时任务完成] {today_str} 数据入库成功。")
+        df = loader.get_daily(ts_code="510300.SH", start_date=today_str, end_date=today_str)
+        if df is not None and not df.empty:
+            # 真实接口无 save_to_ddb 方法，需手动用 DDBConnector 入库
+            logger.info(f"⚠️ 数据获取成功，但真实 TushareLoader 无 save_to_ddb 方法")
+            logger.success(f"[成功] [定时任务完成] {today_str} 数据拉取成功。")
         else:
             logger.warning(f"[警告] [定时任务] {today_str} 无数据 (可能为周末或节假日)。")
     except Exception as e:

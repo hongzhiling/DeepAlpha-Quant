@@ -126,12 +126,12 @@ def train_xgboost_ranker(model_save_path="models/weights/xgb_ranker.json"):
         if len(group) < 100:
             continue  # 跳过新股
         
-        alpha_engine = Alphas101(group)
+        alpha_engine = Alphas101()
         try:
-            group['alpha_001'] = alpha_engine.alpha_001()
-            group['alpha_009'] = alpha_engine.alpha_009()
-            group['alpha_012'] = alpha_engine.alpha_012()
-            group['alpha_041'] = alpha_engine.alpha_041()
+            group['alpha_001'] = alpha_engine.calculate(group, 'alpha001')
+            group['alpha_009'] = alpha_engine.calculate(group, 'alpha009')
+            group['alpha_012'] = alpha_engine.calculate(group, 'alpha012')
+            group['alpha_041'] = alpha_engine.calculate(group, 'alpha041')
             group['target_y'] = group['Close'].shift(-5) / group['Close'] - 1
             feature_list.append(group)
         except Exception as e:

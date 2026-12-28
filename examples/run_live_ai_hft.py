@@ -145,9 +145,9 @@ def run_live_ai_execution():
     # 启动行情源
     try:
         from src.data_ingestion.qmt_feed import QMTDataFeed
-        data_feed = QMTDataFeed(engine)
-        if data_feed.start():
-            data_feed.subscribe_ticks([TARGET_SYMBOL])
+        data_feed = QMTDataFeed()
+        if data_feed.connected:
+            data_feed.subscribe([TARGET_SYMBOL])
             logger.info("🎧 监听中... 按 Ctrl+C 退出")
             while True:
                 time.sleep(1)
