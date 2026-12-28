@@ -39,6 +39,8 @@ import time
 import pandas as pd
 import schedule
 from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.utils.logger import get_logger
 
 logger = get_logger()
