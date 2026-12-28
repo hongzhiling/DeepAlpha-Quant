@@ -32,9 +32,9 @@ import argparse
 import pandas as pd
 import numpy as np
 from src.utils.logger import get_logger
-from src.microstructure.execution_env import OrderExecutionEnv
+from src.microstructure.execution_env import ExecutionEnvironment as OrderExecutionEnv
 from src.models.rl_agent import OrderExecutionAgent
-from src.data_ingestion.synthetic_tick import SyntheticTickFactory
+from src.data_ingestion.synthetic_tick import SyntheticTickGenerator as SyntheticTickFactory
 
 logger = get_logger()
 

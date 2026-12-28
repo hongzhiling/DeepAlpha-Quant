@@ -22,9 +22,9 @@ import time
 from src.utils.logger import get_logger
 from src.event.engine import EventEngine
 from src.event.types import Event, EventType
-from src.utils.notification import Notifier
+from src.utils.notification import NotificationManager as Notifier
 from src.strategy.news_sentiment_strategy import NewsSentimentStrategy
-from src.data_ingestion.news_crawler import LiveNewsCrawler
+from src.data_ingestion.news_crawler import NewsCrawler as LiveNewsCrawler  # 真实类名 NewsCrawler，此处别名兼容演示用法
 
 logger = get_logger()
 
@@ -36,7 +36,7 @@ def run_ultimate_news_demonstration():
     engine.start()
     
     # 1. 挂载钉钉/Telegram 报警器 (未配置 URL 也会在终端打印逼真的降级日志)
-    notifier = Notifier(webhook_url="", platform="dingtalk")
+    notifier = Notifier(config={})
     
     # 2. 挂载策略，【注入】报警器
     # 扩大监控池，包含当前最热门的一些 A 股龙头

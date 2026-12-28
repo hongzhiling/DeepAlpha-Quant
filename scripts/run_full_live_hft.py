@@ -18,7 +18,7 @@ from src.utils.logger import get_logger
 from src.event.engine import EventEngine
 from src.event.types import Event, EventType
 from src.risk.compliance import ComplianceChecker
-from src.utils.notification import Notifier
+from src.utils.notification import NotificationManager as Notifier
 from src.utils.recovery import RecoveryManager
 from src.trading.exit_manager import ExitManager
 from src.trading.qmt_gateway import QMTGateway
@@ -87,8 +87,8 @@ class FastRiskManager:
         passed, reason = self.compliance.check_order(order_data, pos_dict)
         if not passed:
             logger.error(f"⛔ [合规阻断] {reason}")
-            self.notifier.send(
-                title="🚨 交易风控拦截报警", 
+            self.notifier.log_message(
+                title="🚨 交易风控拦截报警",
                 message=f"标的: {symbol}\n方向: {sig['action']}\n原因: {reason}",
                 level="ERROR"
             )
@@ -107,7 +107,7 @@ class FastRiskManager:
             cost = sig['price'] * sig_vol
             self.cash -= cost
             self.positions[symbol] = self.positions.get(symbol, 0) + sig_vol
-            self.notifier.send("💰 实盘买入成交", f"成功买入 {symbol} 共 {sig_vol} 股，耗资 {cost:,.2f}。")
+            self.notifier.log_message("💰 实盘买入成交", f"成功买入 {symbol} 共 {sig_vol} 股，耗资 {cost:,.2f}。")
 
 
 def run_full_live_hft():
@@ -118,8 +118,8 @@ def run_full_live_hft():
     engine.start()
     
     # 初始化通知系统
-    notifier = Notifier(webhook_url="", platform="dingtalk")
-    notifier.send("🟢 系统启动", "DeepAlpha-Quant 全实盘网关已上线", "INFO")
+    notifier = Notifier(config={})
+    notifier.log_message("🟢 系统启动", "DeepAlpha-Quant 全实盘网关已上线", "INFO")
     
     # 初始化灾备与风控
     recovery_mgr = RecoveryManager()
@@ -252,7 +252,7 @@ def run_full_live_hft():
             "positions": risk_manager.positions,
             "active_tasks": risk_manager.active_tasks
         })
-        notifier.send("🔴 系统下线", "交易时段结束，网关已关闭。", "INFO")
+        notifier.log_message("🔴 系统下线", "交易时段结束，网关已关闭。", "INFO")
         engine.stop()
 
     except KeyboardInterrupt:

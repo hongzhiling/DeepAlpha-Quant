@@ -27,7 +27,7 @@ import os
 from src.utils.logger import get_logger
 from src.event.engine import EventEngine
 from src.event.types import Event, EventType
-from src.trading.vwap_execution import VWAPExecutionManager
+from src.trading.vwap_execution import VWAPExecution as VWAPExecutionManager
 
 logger = get_logger()
 

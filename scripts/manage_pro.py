@@ -67,7 +67,7 @@ def action_scheduler():
         logger.error("缺少 schedule 库。请运行: pip install schedule")
         return
         
-    from src.ops.job_scheduler import DeepAlphaScheduler
+    from src.ops.job_scheduler import JobScheduler as DeepAlphaScheduler
     daemon = DeepAlphaScheduler()
     daemon.start()
 
@@ -100,7 +100,7 @@ def action_tune():
 def action_mine():
     """因子挖掘调度函数"""
     logger.info("========== 启动机器因子挖掘 (Alpha Mining) ==========")
-    from src.mining.genetic import AlphaMiner
+    from src.mining.genetic import GeneticFactorMiner as AlphaMiner
     
     # 初始化挖掘机
     # population_size=1000, generations=10 意味着尝试了 10,000 种公式组合
@@ -299,7 +299,7 @@ def job_fetch_daily_data():
 def job_recover_dlq():
     # 夜间任务：尝试恢复死信队列中的脏数据
     logger.info("🕒 [定时任务触发] 开始检查死信队列 (DLQ)...")
-    run_command(f"{sys.executable} -c \"from src.data_ingestion.dlq_recovery import DLQRecovery; DLQRecovery().process_dlq()\"")
+    run_command(f"{sys.executable} -c \"from src.data_ingestion.dlq_recovery import DLQRecovery; DLQRecovery().recover_messages()\"")
 
 def job_system_health_check():
     # 盘前任务：检查系统各项服务连通性

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import os
-from src.evaluation.tear_sheet import TearSheetGenerator
+from src.evaluation.tear_sheet import TearSheet as TearSheetGenerator
 '''
 python run_generate_report.py
 
