@@ -83,7 +83,7 @@ streamlit run src/dashboard/app.py
 实现 `on_bar(self, bar)` 方法，编写您的交易逻辑。
 
 ```python
-from src.strategy.base import BaseStrategy
+from src.strategy.my_strategy import MyStrategy
 
 class MyStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine):
@@ -91,7 +91,7 @@ class MyStrategy(BaseStrategy):
 
     def on_bar(self, bar):
         # 实现您的交易逻辑
-        if self.should_buy(bar):
+        if bar['close'] > bar['open']:
             self.send_order(bar['symbol'], 'BUY', bar['close'], 100)
 ```
 
@@ -100,7 +100,7 @@ class MyStrategy(BaseStrategy):
 ```python
 from src.strategy.my_strategy import MyStrategy
 strategy = MyStrategy("Demo", ["600519.SH"], event_engine)
-strategy.start()
+strategy.activate()
 ```
 
 ### 如何修改回测费率？

@@ -195,7 +195,7 @@ python manage.py doctor
 cd DeepAlpha-Quant
 
 # 运行 MACD 示例策略回测
-python manage.py backtest --start 2024.01.01 --end 2024.12.31 --strategy macd_demo
+python manage.py backtest --start 2024.01.01 --end 2024.12.31
 ```
 
 ### 🎯 第三步：启动实时仪表盘
@@ -259,9 +259,9 @@ python manage.py run --mode REAL
 | `run` | 启动交易引擎 | `--mode` (PAPER/REAL) |
 | `dashboard` | 启动仪表盘 | 无 |
 | `test` | 运行单元测试 | 无 |
-| `backtest` | 运行回测 | `--start`, `--end`, `--strategy` |
+| `backtest` | 运行回测 | `--start`, `--end` |
 | `mine` | 启动因子挖掘 | 无 |
-| `tune` | 超参数优化 | `--trials`, `--strategy` |
+| `tune` | 超参数优化 | 无 |
 | `scheduler` | 启动任务调度器 | 无 |
 
 ### 使用示例
@@ -271,13 +271,13 @@ python manage.py run --mode REAL
 cd DeepAlpha-Quant
 
 # 运行回测
-python manage.py backtest --start 2022.01.01 --end 2023.12.31 --strategy macd_demo
+python manage.py backtest --start 2022.01.01 --end 2023.12.31
 
 # 启动因子挖掘
 python manage.py mine
 
 # 超参数优化
-python manage.py tune --trials 100 --strategy dual_thrust
+python manage.py tune
 ```
 
 ---
@@ -326,7 +326,7 @@ class MyStrategy(BaseStrategy):
         super().__init__(name, symbols, event_engine)
         
     def on_bar(self, bar):
-        if self.should_buy(bar):
+        if bar['close'] > bar['open']:
             self.send_order(bar['symbol'], 'BUY', bar['close'], 100)
 ```
 

@@ -104,7 +104,7 @@ python manage.py doctor
 
 ```bash
 # 运行 MACD 示例策略回测
-python manage.py backtest --start 2024.01.01 --end 2024.12.31 --strategy macd_demo
+python manage.py backtest --start 2024.01.01 --end 2024.12.31
 ```
 
 ### 第三步：启动实时仪表盘
@@ -161,7 +161,7 @@ python manage.py run --mode REAL
 └──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
      │                │                │                │                │
      ▼                ▼                ▼                ▼                ▼
-  README.md      macd_demo.py     backtest      tune --trials     LIVE模式
+  README.md      macd_demo.py     backtest      tune            REAL模式
 ```
 
 ---
@@ -174,12 +174,12 @@ python manage.py run --mode REAL
 |------|------|------|
 | `init` | 初始化环境 | 无 |
 | `doctor` | 系统自检 | 无 |
-| `run` | 启动交易引擎 | `--mode` (PAPER/LIVE) |
+| `run` | 启动交易引擎 | `--mode` (PAPER/REAL) |
 | `dashboard` | 启动仪表盘 | 无 |
 | `test` | 运行单元测试 | 无 |
-| `backtest` | 运行回测 | `--start`, `--end`, `--strategy` |
+| `backtest` | 运行回测 | `--start`, `--end` |
 | `mine` | 启动因子挖掘 | 无 |
-| `tune` | 超参数优化 | `--trials`, `--strategy` |
+| `tune` | 超参数优化 | 无 |
 | `scheduler` | 启动任务调度器 | 无 |
 
 ### 使用示例
@@ -187,7 +187,7 @@ python manage.py run --mode REAL
 #### 运行回测
 
 ```bash
-python manage.py backtest --start 2022.01.01 --end 2023.12.31 --strategy macd_demo
+python manage.py backtest --start 2022.01.01 --end 2023.12.31
 ```
 
 #### 启动因子挖掘
@@ -199,7 +199,7 @@ python manage.py mine
 #### 超参数优化
 
 ```bash
-python manage.py tune --trials 100 --strategy dual_thrust
+python manage.py tune
 ```
 
 ## 策略开发指南
@@ -216,23 +216,23 @@ class MyStrategy(BaseStrategy):
         super().__init__(name, symbols, event_engine)
         # 初始化策略参数
         
-    def on_tick(self, tick):
+    def on_tick(self, tick, orderbook=None):
         """处理 Tick 数据（高频策略）"""
         pass
         
     def on_bar(self, bar):
         """处理 K线数据（低频策略）"""
-        # 实现策略逻辑
-        if self.should_buy(bar):
+        # 实现策略逻辑示例：阳线买入
+        if bar['close'] > bar['open']:
             self.send_order(bar['symbol'], 'BUY', bar['close'], 100)
 ```
 
 ### 策略生命周期
 
 1. **初始化**: 创建策略实例，注册事件监听
-2. **启动**: 调用 `start()` 方法激活策略
+2. **启动**: 调用 `activate()` 方法激活策略
 3. **运行**: 事件驱动，处理行情数据
-4. **停止**: 调用 `stop()` 方法停止策略
+4. **停止**: 调用 `deactivate()` 方法停止策略
 
 ### 发送订单
 
@@ -453,11 +453,11 @@ from src.utils.recovery import RecoveryManager
 recovery = RecoveryManager()
 
 # 手动保存状态
-recovery.save_checkpoint(
-    cash=1000000.0,
-    positions={"600519.SH": 100},
-    active_tasks={}
-)
+recovery.save_checkpoint(state={
+    "cash": 1000000.0,
+    "positions": {"600519.SH": 100},
+    "active_tasks": {}
+})
 
 # 启动自动备份
 recovery.start_auto_backup(
