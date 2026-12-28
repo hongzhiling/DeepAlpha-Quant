@@ -78,12 +78,11 @@ streamlit run src/dashboard/app.py
 
 ### 如何添加一个新策略？
 
-在 `src/strategy/` 目录下新建文件 `my_strategy.py`。
-定义一个类，继承 `BaseStrategy`。
-实现 `on_bar(self, bar)` 方法，编写您的交易逻辑。
+**第一步**：在 `src/strategy/` 目录下新建文件 `my_strategy.py`，定义一个类继承 `BaseStrategy`：
 
 ```python
-from src.strategy.my_strategy import MyStrategy
+# src/strategy/my_strategy.py
+from src.strategy.base import BaseStrategy
 
 class MyStrategy(BaseStrategy):
     def __init__(self, name, symbols, event_engine):
@@ -95,7 +94,7 @@ class MyStrategy(BaseStrategy):
             self.send_order(bar['symbol'], 'BUY', bar['close'], 100)
 ```
 
-在 `manage.py` 或配置文件中导入该类并实例化：
+**第二步**：在 `manage.py` 或配置文件中导入该类并实例化：
 
 ```python
 from src.strategy.my_strategy import MyStrategy

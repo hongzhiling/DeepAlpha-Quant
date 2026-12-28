@@ -13,7 +13,7 @@ from src.event.engine import EventEngine
 from src.event.types import Event, EventType
 from src.utils.logger import get_logger
 from src.trading.paper_broker import PaperBroker
-from src.trading.qmt_gateway import QMTLiveGateway
+from src.trading.qmt_gateway import QMTGateway
 from src.risk.compliance import ComplianceChecker
 from src.strategy.mamba_strategy import MambaTrendStrategy
 
@@ -32,7 +32,7 @@ def main():
     MODE = os.environ.get("DEEPALPHA_MODE", "PAPER")
      
     if MODE == "REAL":
-        gateway = QMTLiveGateway(event_engine, "88888888", "D:/mini_qmt")
+        gateway = QMTGateway(event_engine)
     else:
         gateway = PaperBroker(event_engine)
         
@@ -51,7 +51,8 @@ def main():
         logger.info(f"⚡️ 收到信号: {action} {symbol} {vol} @ {price}")
         
         # 风控检查
-        is_valid = risk_manager.check_signal(symbol, price, vol, action)
+        order_dict = {'symbol': symbol, 'action': action, 'price': price, 'vol': vol}
+        is_valid, reason = risk_manager.check_order(order_dict, {})
         if is_valid:
             order_data = {
                 'symbol': symbol,
@@ -63,7 +64,7 @@ def main():
             event_engine.put(order_event)
             logger.info(f"[系统] 订单已发送: {action} {symbol} {vol} @ {price}")
         else:
-            logger.error(f"❌ 风控拦截: {symbol}")
+            logger.error(f"❌ 风控拦截: {symbol} - {reason}")
 
     def on_fill(event):
         fill = event.data
@@ -80,7 +81,7 @@ def main():
         event_engine=event_engine,
         model_path="models/weights/mamba_v1.pth"
     )
-    strategy.start()
+    strategy.activate()
 
     # 启动事件引擎
     event_engine.start()

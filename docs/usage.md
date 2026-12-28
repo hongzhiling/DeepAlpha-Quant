@@ -459,11 +459,8 @@ recovery.save_checkpoint(state={
     "active_tasks": {}
 })
 
-# 启动自动备份
-recovery.start_auto_backup(
-    get_state_callback=get_current_state,
-    interval=10  # 每10秒备份一次
-)
+# 列出所有检查点
+checkpoints = recovery.list_checkpoints()
 ```
 
 ### 状态恢复

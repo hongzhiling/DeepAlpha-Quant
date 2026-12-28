@@ -20,7 +20,7 @@ import argparse
 import pandas as pd
 from src.utils.logger import get_logger
 from src.data_ingestion.synthetic_tick import SyntheticTickFactory
-from src.microstructure.replay_engine import L2ReplayEngine
+from src.microstructure.replay_engine import ReplayEngine as L2ReplayEngine  # 兼容旧名，实际为 ReplayEngine
 from src.strategy.hft_imbalance import HFTImbalanceStrategy
 from src.strategy.hft_micro_momentum import HFTMicroMomentumStrategy
 from src.strategy.hft_ofi import HFTOFIStrategy

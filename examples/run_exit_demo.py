@@ -2,7 +2,7 @@
 全局仓位退出管家演示
 ===================
 
-演示 AdvancedExitManager 的止损止盈功能。
+演示 ExitManager 的止损止盈功能。
 
 功能特性：
 - 硬止损：跌破成本价一定比例自动卖出
@@ -21,7 +21,7 @@ import threading
 from src.utils.logger import get_logger
 from src.event.engine import EventEngine
 from src.event.types import Event, EventType
-from src.trading.exit_manager import AdvancedExitManager
+from src.trading.exit_manager import ExitManager
 
 logger = get_logger()
 
@@ -33,10 +33,10 @@ def run_exit_demonstration():
     engine = EventEngine()
     engine.start()
     
-    # 挂载退出管家 (设定 5% 止损，10% 追踪止盈)
-    exit_mgr = AdvancedExitManager(engine, hard_stop_pct=0.05, trailing_stop_pct=0.10)
-    engine.register(EventType.ORDER, exit_mgr.register_new_position)
-    engine.register(EventType.TICK, exit_mgr.monitor_market)
+    # 挂载退出管家 (默认 5% 止损，10% 追踪止盈，可通过常量调整)
+    exit_mgr = ExitManager(engine)
+    engine.register(EventType.ORDER, exit_mgr.on_signal)
+    engine.register(EventType.TICK, exit_mgr.on_tick)
     
     # 监听斩仓指令
     def catch_sell_order(event):

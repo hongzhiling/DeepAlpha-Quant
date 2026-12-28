@@ -125,9 +125,12 @@ def run_live_ai_execution():
     
     # 挂载 QMT 交易网关
     try:
-        from src.trading.qmt_gateway import QMTLiveGateway
-        gateway = QMTLiveGateway(engine, ACCOUNT_ID, QMT_PATH)
-        engine.register(EventType.ORDER, gateway.process_order_event)
+        from src.trading.qmt_gateway import QMTGateway
+        gateway = QMTGateway(engine)
+        engine.register(EventType.ORDER, lambda event: gateway.send_order(
+            event.data.get('symbol'), event.data.get('action'),
+            event.data.get('price'), event.data.get('volume', event.data.get('vol', 0))
+        ))
     except Exception as e:
         logger.error(f"⚠️ QMT 网关连接失败: {e}")
     

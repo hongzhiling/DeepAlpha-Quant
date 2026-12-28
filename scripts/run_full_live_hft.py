@@ -19,9 +19,9 @@ from src.event.engine import EventEngine
 from src.event.types import Event, EventType
 from src.risk.compliance import ComplianceChecker
 from src.utils.notification import Notifier
-from src.utils.recovery import SystemRecoveryManager
-from src.trading.exit_manager import AdvancedExitManager
-from src.trading.qmt_gateway import QMTLiveGateway
+from src.utils.recovery import RecoveryManager
+from src.trading.exit_manager import ExitManager
+from src.trading.qmt_gateway import QMTGateway
 from src.strategy.hft_imbalance import HFTImbalanceStrategy
 from src.strategy.hft_micro_momentum import HFTMicroMomentumStrategy
 from src.strategy.hft_ofi import HFTOFIStrategy
@@ -44,7 +44,8 @@ class FastRiskManager:
     
     def __init__(self, event_engine, notifier):
         self.event_engine = event_engine
-        self.compliance = ComplianceChecker(max_concentration=0.3)
+        self.compliance = ComplianceChecker()
+        self.compliance.max_concentration = 0.3
         self.notifier = notifier
         
         self.cash = 1000000.0
@@ -62,9 +63,12 @@ class FastRiskManager:
             logger.error(f"⚠️ [风控] 信号格式错误: {type(sig)}")
             return
         
-        required_fields = ['symbol', 'action', 'price', 'volume']
+        required_fields = ['symbol', 'action', 'price']
         if any(f not in sig for f in required_fields):
             logger.error(f"⚠️ [风控] 信号缺少必要字段: {sig}")
+            return
+        if 'volume' not in sig and 'vol' not in sig:
+            logger.error(f"⚠️ [风控] 信号缺少数量字段: {sig}")
             return
         
         symbol = sig['symbol']
@@ -77,7 +81,10 @@ class FastRiskManager:
             return
         
         # 事前合规检查
-        passed, reason = self.compliance.check_signal(sig, self.cash, self.positions)
+        order_data = sig.copy()
+        order_data['vol'] = sig.get('volume', sig.get('vol', 0))
+        pos_dict = {sym: {'market_value': qty * order_data.get('price', 0)} for sym, qty in self.positions.items()}
+        passed, reason = self.compliance.check_order(order_data, pos_dict)
         if not passed:
             logger.error(f"⛔ [合规阻断] {reason}")
             self.notifier.send(
@@ -91,15 +98,16 @@ class FastRiskManager:
 
         # 发送 ORDER 事件
         order_data = sig.copy()
-        logger.info(f"✅ [合规通过] 准备发单: {sig['action']} {symbol} {sig['volume']}股")
+        sig_vol = sig.get('volume', sig.get('vol', 0))
+        logger.info(f"✅ [合规通过] 准备发单: {sig['action']} {symbol} {sig_vol}股")
         self.event_engine.put(Event(EventType.ORDER, data=order_data))
 
         # 模拟成交更新状态（实盘应监听 FILL 回报）
         if sig['action'] == "BUY":
-            cost = sig['price'] * sig['volume']
+            cost = sig['price'] * sig_vol
             self.cash -= cost
-            self.positions[symbol] = self.positions.get(symbol, 0) + sig['volume']
-            self.notifier.send("💰 实盘买入成交", f"成功买入 {symbol} 共 {sig['volume']} 股，耗资 {cost:,.2f}。")
+            self.positions[symbol] = self.positions.get(symbol, 0) + sig_vol
+            self.notifier.send("💰 实盘买入成交", f"成功买入 {symbol} 共 {sig_vol} 股，耗资 {cost:,.2f}。")
 
 
 def run_full_live_hft():
@@ -114,20 +122,23 @@ def run_full_live_hft():
     notifier.send("🟢 系统启动", "DeepAlpha-Quant 全实盘网关已上线", "INFO")
     
     # 初始化灾备与风控
-    recovery_mgr = SystemRecoveryManager()
+    recovery_mgr = RecoveryManager()
     risk_manager = FastRiskManager(engine, notifier)
-    exit_manager = AdvancedExitManager(engine, hard_stop_pct=0.08, atr_multiplier=2.5)
-    
+    exit_manager = ExitManager(engine)
+
     # 初始化 QMT 网关
     account_id = "您的QMT资金账号"
     mini_qmt_path = r"D:\国金证券QMT交易端\userdata_mini"
-    qmt_gateway = QMTLiveGateway(engine, account_id, mini_qmt_path)
-    
+    qmt_gateway = QMTGateway(engine)
+
     # 注册事件处理器
     engine.register(EventType.SIGNAL, risk_manager.process_signal)
-    engine.register(EventType.ORDER, exit_manager.register_new_position)
-    engine.register(EventType.ORDER, qmt_gateway.process_order_event)
-    engine.register(EventType.TICK, exit_manager.monitor_market)
+    engine.register(EventType.ORDER, exit_manager.on_signal)
+    engine.register(EventType.ORDER, lambda event: qmt_gateway.send_order(
+        event.data.get('symbol'), event.data.get('action'),
+        event.data.get('price'), event.data.get('volume', event.data.get('vol', 0))
+    ))
+    engine.register(EventType.TICK, exit_manager.on_tick)
     
     # 初始化高频策略
     target_symbols = ["600519.SH", "000001.SZ"]
@@ -140,12 +151,12 @@ def run_full_live_hft():
     tick_vwap_strategy = HFTTickVWAPStrategy("TickVWAP", target_symbols, engine, dev_threshold=0.0015)
     
     # 启动策略
-    imbalance_strategy.start()
-    micro_momentum_strategy.start()
-    ofi_strategy.start()
-    ob_derivative_strategy.start()
-    volatility_breakout_strategy.start()
-    tick_vwap_strategy.start()
+    imbalance_strategy.activate()
+    micro_momentum_strategy.activate()
+    ofi_strategy.activate()
+    ob_derivative_strategy.activate()
+    volatility_breakout_strategy.activate()
+    tick_vwap_strategy.activate()
     
     # 维护订单簿
     orderbooks = {symbol: OrderBook(symbol) for symbol in target_symbols}
@@ -176,9 +187,8 @@ def run_full_live_hft():
         risk_manager.positions = checkpoint.get('positions', {})
         risk_manager.active_tasks = checkpoint.get('active_tasks', {})
         logger.info(f"♻️ 账户状态已恢复 -> 资金: {risk_manager.cash:,.2f} | 持仓: {risk_manager.positions}")
-    
-    # 启动自动备份
-    recovery_mgr.start_auto_backup(lambda: (risk_manager.cash, risk_manager.positions, risk_manager.active_tasks), interval=5)
+
+    # 灾备说明：RecoveryManager 仅提供手动 save/load，自动备份需在业务循环中定期调用 save_checkpoint
 
     # 模拟运行过程
     try:
@@ -237,14 +247,21 @@ def run_full_live_hft():
         time.sleep(2)
 
         logger.info("🛑 正常休市，系统安全下线。")
-        recovery_mgr.stop_auto_backup()
-        recovery_mgr.save_checkpoint(risk_manager.cash, risk_manager.positions, risk_manager.active_tasks)
+        recovery_mgr.save_checkpoint(state={
+            "cash": risk_manager.cash,
+            "positions": risk_manager.positions,
+            "active_tasks": risk_manager.active_tasks
+        })
         notifier.send("🔴 系统下线", "交易时段结束，网关已关闭。", "INFO")
         engine.stop()
-        
+
     except KeyboardInterrupt:
         logger.warning("💥 接收到中断信号，灾备已保存状态！")
-        recovery_mgr.stop_auto_backup()
+        recovery_mgr.save_checkpoint(state={
+            "cash": risk_manager.cash,
+            "positions": risk_manager.positions,
+            "active_tasks": risk_manager.active_tasks
+        })
         engine.stop()
 
 
